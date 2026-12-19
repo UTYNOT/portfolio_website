@@ -271,7 +271,7 @@ const stat: Record<string, string> = {
 
 
 
-// Set this to the portrait file (for example "images/k-me.jpg") and it appears beside the About text.
+// Set this to the portrait file (a file in public/images) and it appears beside the About text.
 const portrait = "";
 
 const doorArt: Record<string, string> = { ai: "images/k-laptop.jpg", embedded: "images/k-heat.jpg", robotics: "images/k-robot.jpg", mechanical: "images/k-shaft.jpg" };

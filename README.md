@@ -9,6 +9,8 @@ cd source
 npm install
 npm run dev        # work on it locally
 npm run build      # writes source/dist
+npm test           # checks the content file
+npm run check      # checks wording rules and that every picture exists
 ```
 
 To publish a change, build, then copy the contents of `source/dist` over the root of the repository and push.

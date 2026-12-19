@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "build:single": "tsc -b && SINGLE=1 vite build --outDir dist-single",
     "test": "vitest run",
-    "data": "python3 scripts/build_data.py --check"
+    "check": "python3 scripts/check_content.py"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -24,7 +24,10 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "csso-cli": "^4.0.2",
     "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
+    "purgecss": "^9.1.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vite-plugin-singlefile": "^2.3.4",

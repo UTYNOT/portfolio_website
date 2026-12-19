@@ -9,12 +9,6 @@ export const profile = {
   github: "https://github.com/UTYNOT",
 };
 
-export const proof = [
-  { value: "93.8%", label: "live accuracy, hand gesture control" },
-  { value: "8th of 40", label: "RoboCup, robot navigation in C++" },
-  { value: "4th of 18", label: "hackathon, LLM Chrome extension" },
-];
-
 export type Area = "ai" | "embedded" | "robotics" | "mechanical";
 export const areas: { id: Area; title: string; blurb: string }[] = [
   { id: "ai", title: "AI and software", blurb: "LLM tools, backends and computer vision." },
@@ -295,21 +289,6 @@ export const more: More[] = [
   { area: "embedded", title: "Wacky Racers: a head steered RC car", tag: "PCB and firmware", text: "A hat that steers an RC car when you tilt your head. I did most of the hat's PCB and firmware: accelerometer, radio link, low power mode.", stack: "SAM4S, C, ADXL345, nRF24L01, PCB design" },
   { area: "mechanical", title: "Bearing housing and shaft design", tag: "Machine design", text: "Shaft, bearing and housing for a chain driven rotating cage, drawn up in SolidWorks.", stack: "SolidWorks, machine elements", images: ["images/bearing-cad.jpg"] },
   { area: "mechanical", title: "Aluminium structure built to fail on cue", tag: "Design and test", text: "We predicted the load an aluminium structure would fail at. It failed within 25% of that, which was the target.", stack: "SolidWorks, materials testing", images: ["images/alu-cad.jpg", "images/alu-dogbone.jpg"] },
-];
-
-export const steps = [
-  { title: "Ask", text: "An engineer asks a question about a job, for example which drawing revision a document should match." },
-  { title: "Retrieve", text: "The question is matched against the job's documents through the vector index, so only the relevant parts are read." },
-  { title: "Use tools", text: "The model calls tools I wrote to look things up, compare documents and read tables, instead of guessing." },
-  { title: "Answer with sources", text: "Each fact comes back with the file and page it came from, so the engineer can check it." },
-  { title: "Approve", text: "If a document needs changing, the change waits on a card. Nothing is written until an engineer approves it." },
-];
-
-export const experience = [
-  { when: "Nov 2026 to present", what: "Summer Engineering Intern, offline LLM assistant", where: "Argus ManuTech, Christchurch" },
-  { when: "Feb 2026 to Nov 2026", what: "Engineering Intern, part time", where: "Argus ManuTech, Christchurch" },
-  { when: "Nov 2025 to Feb 2026", what: "Summer Engineering Intern, thermocouple sensor array", where: "Argus ManuTech, Christchurch" },
-  { when: "2022 to 2026", what: "BE (Hons) Mechatronics. Go Waitaha Canterbury Scholarship", where: "University of Canterbury" },
 ];
 
 export const skills = [
