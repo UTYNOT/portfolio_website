@@ -2659,9 +2659,6 @@ button.acard-pic {
 }
 
 /* --- round 27: review fixes --- */
-.acards:has(> .acard:nth-child(2):last-child) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 .footer.bay {
   padding-top: clamp(90px, 12vw, 180px);
   margin-top: clamp(30px, 4vw, 60px);
@@ -3274,5 +3271,73 @@ a.acard {
   }
   .acards.small .acard.flat > :not(.acard-pic) {
     grid-column: 2;
+  }
+}
+
+/* --- review round 5 --- */
+@media (min-width: 901px) {
+  .apage .acards:not(.small) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .apage .acards:not(.small):has(> .acard:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pv-media .illo-only {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 900px) {
+  .top nav a {
+    padding: 9px 0;
+  }
+  .illo {
+    font-size: 11px !important;
+  }
+  .hero.scene .hero-top {
+    margin-top: 12px;
+  }
+}
+.acard-pic img[src*="k-hand"],
+.acard-pic img[src*="k-qtech"] {
+  object-fit: contain;
+  background: #0b1424;
+}
+/* Sketch of the 3D heat view */
+.heatgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 16px;
+  max-width: 420px;
+}
+.heatgrid i {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.22), inset 3px 3px 0 rgba(255, 255, 255, 0.12);
+}
+.heatgrid b {
+  font: 400 12px/1 var(--mono);
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+.pv-stat {
+  text-wrap: balance;
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .apage .acards:not(.small) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .apage .acards:not(.small):has(> .acard:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .apage .acards.small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

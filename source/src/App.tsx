@@ -65,7 +65,7 @@ function Top({ area }: { area: Area | null }) {
     <header className={`top ${scrolled ? "scrolled" : ""}`}>
       <a className="wordmark" href="#/">Tony Tu</a>
       <a className="top-work" href="#/" onClick={() => setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 60)}>Work</a>
-      <nav>
+      <nav aria-label="Work areas">
         {areas.map((a, k) => <a key={a.id} href={`#/area/${a.id}`} aria-current={area === a.id ? "page" : undefined}><span>0{k + 1}</span><b>{a.title}</b><u>{a.title.split(" ")[0]}</u></a>)}
       </nav>
       <a className="btn solid" href={`mailto:${profile.email}`}>Email me</a>
@@ -80,7 +80,7 @@ function Top({ area }: { area: Area | null }) {
 const spots: { x: number; y: number; label: string; sub: string; to: string }[] = [
   { x: 0.49, y: 0.6, label: "Thermocouple array", sub: "16 sensors tested", to: "/heat" },
   { x: 0.67, y: 0.7, label: "RoboCup robot", sub: "8th of 40 teams", to: "/robocup" },
-  { x: 0.475, y: 0.37, label: "UR5 coffee robot", sub: "Robotics and control", to: "/ur5" },
+  { x: 0.475, y: 0.37, label: "UR5 coffee robot", sub: "About 70% on the real arm", to: "/ur5" },
   { x: 0.89, y: 0.42, label: "AI and software", sub: "5 projects", to: "/area/ai" },
   { x: 0.74, y: 0.4, label: "Electrical and embedded", sub: "6 projects", to: "/area/embedded" },
 ];
@@ -121,7 +121,7 @@ function Hero({ ready }: { ready: boolean }) {
       </div>
       <div className="hero-top">
         <span>Mechatronics engineer</span>
-        <span>BE (Hons) 2026</span>
+        <span>Open to graduate AI roles</span>
       </div>
       <h1 aria-label="Tony Tu">
         <span className="line"><i>{"TONY".split("").map((ch, n) => <b key={n} className="ltr">{ch}</b>)}</i></span>
@@ -146,14 +146,14 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
   return <div className="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged picture" onClick={onClose}><button className="btn lb-x" onClick={onClose} autoFocus>Close ×</button><img src={src} alt={alt} /></div>;
 }
 
-function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => void; onGo: (d: number) => void; onZoom: (s: string, alt?: string) => void }) {
+function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked: boolean; onClose: () => void; onGo: (d: number) => void; onZoom: (s: string, alt?: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") onGo(1); if (e.key === "ArrowLeft") onGo(-1); };
+    const k = (e: KeyboardEvent) => { if (locked) return; if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") onGo(1); if (e.key === "ArrowLeft") onGo(-1); };
     window.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; };
-  }, [onClose, onGo]);
+  }, [onClose, onGo, locked]);
   useEffect(() => { ref.current?.scrollTo(0, 0); ref.current?.focus({ preventScroll: true }); }, [p.id]);
   return (
     <div className="pv" ref={ref} key={p.id} role="dialog" aria-modal="true" aria-label={p.title} tabIndex={-1}>
@@ -172,7 +172,7 @@ function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => 
           </div>
           <dl className="pv-spec">
             <dt>Key result</dt><dd className="pv-stat">{stat[p.id]}</dd>
-            <dt>Result</dt><dd>{p.study.result}</dd>
+            <dt>In short</dt><dd>{p.study.result}</dd>
             <dt>Stack</dt><dd className="mono">{p.stack.join(" · ")}</dd>
           </dl>
         </div>
@@ -180,11 +180,11 @@ function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => 
       <div className="pv-body">
       <div className="pv-media">
         {(() => {
-          // Lead with a real photo when there is one. Otherwise lead with the illustration, clearly labelled, then the plots.
+          // Real photos and plots lead. A project with no photo also gets its illustration, clearly labelled, after them.
           const hasPhoto = p.figures?.some((f) => f.src.endsWith(".jpg"));
           const illo = !hasPhoto && projArt[p.id] ? [{ src: projArt[p.id], caption: "Illustration: AI generated pixel art, not a photo of the build." }] : [];
-          const figs = [...illo, ...(p.figures ?? [])];
-          return <>{!p.figures?.length && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}</>;
+          const figs = [...(p.figures ?? []), ...illo];
+          return <>{!p.figures?.length && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatMock />}</>;
         })()}
       </div>
       <div className="pv-text">
@@ -196,7 +196,7 @@ function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => 
       <div className="pv-ask"><span>Want the details on this one?</span><a className="btn solid big" href={`mailto:${profile.email}?subject=${encodeURIComponent(p.title)}`}>Email me about it</a></div>
       <button className="pv-next" onClick={() => onGo(1)}>
         <span>Next project</span>
-        <b>{projects[(projects.indexOf(p) + 1) % projects.length].title} →</b>
+        <b><WithArrow text={projects[(projects.indexOf(p) + 1) % projects.length].title} /></b>
       </button>
     </div>
   );
@@ -262,6 +262,25 @@ function Sheet({ p }: { p: Project }) {
 }
 
 const hasPhotos = (p: Project) => !!p.figures?.some((f) => f.src.endsWith(".jpg"));
+const inside = (p: Project) => (hasPhotos(p) ? "Photos inside" : p.figures?.length ? "Plots inside" : "");
+// Keeps the arrow on the same line as the last word of a title (joined with a non-breaking space).
+function WithArrow({ text }: { text: string }) {
+  return <>{text}{"\u00a0"}→</>;
+}
+
+// A sketch of the browser view for the thermocouple array, with made-up temperatures.
+function HeatMock() {
+  const t = [22, 24, 27, 31, 25, 30, 38, 46, 29, 41, 58, 71, 33, 52, 76, 94];
+  return (
+    <Reveal className="sheet heatmock">
+      <div className="sheet-head"><span>Illustration with made-up data</span><span>One cube per sensor, coloured by temperature</span></div>
+      <div className="heatgrid" role="img" aria-label="Sixteen cubes in a four by four grid, shaded from deep red for cold to yellow for hot">
+        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b>{v}°</b></i>)}
+      </div>
+    </Reveal>
+  );
+}
+
 const stat: Record<string, string> = {
   assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% accuracy", heat: "16 sensors tested, designed for 256",
   steps: "Automated tests in CI", robocup: "8th of 40 teams", pendulum: "LQR held within a few degrees", ur5: "About 70% on the real arm", snow: "Within about 2 K of COMSOL",
@@ -274,9 +293,9 @@ const stat: Record<string, string> = {
 // Set this to the portrait file (a file in public/images) and it appears beside the About text.
 const portrait = "images/k-me.jpg";
 
-const doorArt: Record<string, string> = { ai: "images/k-door-ai.jpg", embedded: "images/k-door-emb.jpg", robotics: "images/k-door-rob.jpg", mechanical: "images/k-shaft.jpg" };
+const doorArt: Record<string, string> = { ai: "images/k-door-ai.jpg", embedded: "images/k-door-emb.jpg", robotics: "images/k-door-rob.jpg", mechanical: "images/k-door-mech.jpg" };
 const projArt: Record<string, string> = { heat: "images/k-heat.jpg", robocup: "images/k-robot.jpg", ur5: "images/k-ur5.jpg", pendulum: "images/k-pendulum.jpg", steps: "images/k-steps.jpg", hand: "images/k-hand.jpg", qtech: "images/k-qtech.jpg", assistant: "images/k-assistant.jpg", snow: "images/k-snow.jpg" };
-const tlArt: Record<string, string> = { "Started a BE (Hons) in Mechatronics": "images/k-uc.jpg", "Part time engineering intern": "images/k-door-emb.jpg", "Openfield farm monitoring": "images/k-openfield.jpg", "Lift controller": "images/k-elevator.jpg", "Line following robot sensor board": "images/k-linebot.jpg", "Hackathon LLM extension": "images/k-hackathon.jpg", "Aluminium structure": "images/k-alu.jpg", "Aluminium structure designed to fail at a predicted load": "images/k-alu.jpg", "Go kart current mode controller": "images/k-kart.jpg", "Wacky Racers: a head steered RC car": "images/k-wacky.jpg", "Bearing housing and shaft design": "images/k-shaft.jpg" };
+const tlArt: Record<string, string> = { "Started a BE (Hons) in Mechatronics": "images/k-uc.jpg", "Part time engineering intern": "images/k-scene.jpg", "Openfield farm monitoring": "images/k-openfield.jpg", "Lift controller": "images/k-elevator.jpg", "Line following robot sensor board": "images/k-linebot.jpg", "Hackathon LLM extension": "images/k-hackathon.jpg", "Aluminium structure": "images/k-alu.jpg", "Aluminium structure designed to fail at a predicted load": "images/k-alu.jpg", "Go kart current mode controller": "images/k-kart.jpg", "Wacky Racers: a head steered RC car": "images/k-wacky.jpg", "Bearing housing and shaft design": "images/k-shaft.jpg" };
 
 const timeline: { when: string; what: string; note: string; open?: string; to?: string }[] = [
   { when: "2022", what: "Started a BE (Hons) in Mechatronics", note: "University of Canterbury, on the Go Waitaha Canterbury Scholarship." },
@@ -333,7 +352,7 @@ function Timeline() {
                 </div>
                 <h3>{t.what}</h3>
                 <p>{t.note}</p>
-                {href ? <em>Open →</em> : null}
+                {href ? <em>{t.open ? "Open →" : "See the area →"}</em> : null}
               </>);
               return href ? <a className="tl-card has" key={t.when + t.what} href={href}>{body}</a> : <article className="tl-card" key={t.when + t.what}>{body}</article>;
             })()
@@ -350,7 +369,7 @@ function AreaPage({ id, onZoom }: { id: Area; onZoom: (s: string, alt?: string) 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
   const next = areas[(k + 1) % areas.length];
   return (
-    <main className="apage" key={id}>
+    <main className="apage" key={id} id="work">
       <header className="apage-head">
         <a className="btn" href="#/">← Home</a>
         <div className="apage-title">
@@ -362,7 +381,7 @@ function AreaPage({ id, onZoom }: { id: Area; onZoom: (s: string, alt?: string) 
       <section className="acards">
         {list.map((p) => (
           <a className="acard" key={p.id} href={`#/${p.id}`}>
-            <div className="acard-pic">{projArt[p.id] ? <img src={projArt[p.id]} alt="" loading="lazy" /> : null}{hasPhotos(p) && <i className="illo left">Photos inside</i>}<i className="illo">Illustration</i></div>
+            <div className="acard-pic">{projArt[p.id] ? <img src={projArt[p.id]} alt="" loading="lazy" /> : null}{inside(p) && <i className="illo left">{inside(p)}</i>}<i className="illo">Illustration</i></div>
             <span className="acard-k">{p.number} · {p.tag}</span>
             <h3>{p.title}</h3>
             <p>{p.hook}</p>
@@ -392,7 +411,7 @@ function AreaPage({ id, onZoom }: { id: Area; onZoom: (s: string, alt?: string) 
           </section>
         </>
       )}
-      <a className="pv-next apage-next" href={`#/area/${next.id}`}><span>Next area</span><b>{next.title} →</b></a>
+      <a className="pv-next apage-next" href={`#/area/${next.id}`}><span>Next area</span><b><WithArrow text={next.title} /></b></a>
     </main>
   );
 }
@@ -416,6 +435,10 @@ export default function App() {
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
+  useEffect(() => {
+    const here = open ? open.title : route.area ? areas.find((x) => x.id === route.area)?.title : "";
+    document.title = here ? `${here} | Tony Tu` : "Tony Tu | Mechatronics and AI engineer";
+  }, [open, route.area]);
   const go = (id: string) => { location.hash = `/${id}`; };
   const close = () => { location.hash = route.area ? `/area/${route.area}` : "/"; };
   const step = (d: number) => { if (!open) return; const k = (projects.indexOf(open) + d + projects.length) % projects.length; go(projects[k].id); };
@@ -425,7 +448,7 @@ export default function App() {
       <Loader onDone={() => setReady(true)} />
       <Top area={route.area} />
       {route.area ? <AreaPage id={route.area} onZoom={setZoom} /> : (
-      <main>
+      <main inert={open ? true : undefined}>
         <Hero ready={ready} />
 
         <section className="feat" id="work">
@@ -433,7 +456,7 @@ export default function App() {
           <div className="acards">
             {["assistant", "heat", "robocup"].map((fid) => { const p = projects.find((x) => x.id === fid)!; return (
               <a className="acard" key={p.id} href={`#/${p.id}`}>
-                <div className="acard-pic"><img src={projArt[p.id]} alt="" loading="lazy" />{hasPhotos(p) && <i className="illo left">Photos inside</i>}<i className="illo">Illustration</i></div>
+                <div className="acard-pic"><img src={projArt[p.id]} alt="" loading="lazy" />{inside(p) && <i className="illo left">{inside(p)}</i>}<i className="illo">Illustration</i></div>
                 <span className="acard-k">{p.tag}</span>
                 <h3>{p.title}</h3>
                 <p>{p.hook}</p>
@@ -484,13 +507,13 @@ export default function App() {
         <div className="eyebrow">Contact</div>
         <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         <a className="gh" href={profile.github} target="_blank" rel="noreferrer">GitHub: UTYNOT ↗</a>
-        <nav className="foot-nav">{areas.map((x) => <a key={x.id} href={`#/area/${x.id}`}>{x.title}</a>)}<a href="#/">Home</a></nav>
+        <nav className="foot-nav" aria-label="Footer">{areas.map((x) => <a key={x.id} href={`#/area/${x.id}`}>{x.title}</a>)}<a href="#/">Home</a></nav>
         <div className="foot-row">
-          <span>Illustrations are AI generated pixel art, made with Kling from my own photos. Real photos and plots are inside the projects that have them.</span>
+          <span>Illustrations are AI generated pixel art, made with Kling. Real photos and plots are inside the projects that have them.</span>
         </div>
       </footer>
 
-      {open && <ProjectView p={open} onClose={close} onGo={step} onZoom={setZoom} />}
+      {open && <ProjectView p={open} locked={!!zoom} onClose={close} onGo={step} onZoom={setZoom} />}
       {zoom && <Lightbox src={zoom.src} alt={zoom.alt} onClose={() => setZoomRaw(null)} />}
     </>
   );

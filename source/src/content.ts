@@ -55,14 +55,14 @@ export const projects: Project[] = [
       problem:
         "Engineers work across many documents for each job, and customer data cannot go to a cloud AI.",
       did: [
-        "Talked with operators and engineers first, to find what was missing from their work instructions and what slowed them down.",
+        "Talked with operators and engineers first to find out what was missing from their work instructions and what slowed them down.",
         "Built the assistant in Python on local models through Ollama, with retrieval augmented generation over a SQLite vector index.",
         "Wrote the tools it calls to look things up, compare documents, check a document against its drawing and fill in tables.",
         "Made every answer show the file and page it came from, so engineers can check it.",
         "Made every proposed Word edit wait on an approval card until an engineer accepts it.",
-        "Set up tests on mock projects and kept one project aside, used only for scoring.",
+        "Set up tests on mock projects and held one project back to use only for scoring.",
       ],
-      how: "Each job is a folder of documents the assistant indexes. A question is matched against the index, the model calls tools to read the right parts, and the answer comes back with its sources. Any change to a document is proposed, never written straight away.",
+      how: "Each job is a folder of documents that the assistant indexes. A question is matched against the index, the model calls tools to read the right parts, and the answer comes back with its sources. Any change to a document is proposed, never written straight away.",
       result:
         "Today it answers questions across a job's documents with the source of each fact, and proposes Word edits for an engineer to approve. The next step is letting engineers make the same change in many places at once.",
     },
@@ -79,10 +79,10 @@ export const projects: Project[] = [
     demo: "heat",
     study: {
       problem:
-        "A base heater warms a container of thick product from underneath. One probe cannot show where the heat goes, so it is hard to design a heater that heats evenly.",
+        "A base heater warms a container of viscous product from underneath. One probe cannot show where the heat goes, so it is hard to design a heater that heats evenly.",
       did: [
         "Designed a low cost thermocouple array that scales to 256 channels.",
-        "Designed the sensor PCB in KiCad (MAX31855 thermocouple chips, an STM32F413 over SPI, shift registers, regulators and IO expanders) and populated it.",
+        "Designed the sensor PCB in KiCad and populated it. It carries MAX31855 thermocouple chips, shift registers, regulators and IO expanders, and an STM32F413 reads it over SPI.",
         "Wrote MicroPython on the MCU to stream readings over UART.",
         "Wrote a browser app in JavaScript and Three.js that shows each thermocouple as a live, colour coded 3D cube, with calibration and replay.",
         "Built the 16 sensor version and tested it in a tank.",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
         "Designed the backend and deployed it as Docker containers on AWS EC2, using FastAPI and PostgreSQL.",
         "Built the endpoint that receives small CBOR messages from the units over CoAP, and served the dashboard over HTTPS.",
         "Worked with the team to bring up cellular communications on an existing device with modem AT commands, so we could post real test data.",
-        "Added an AI assistant that can only reach data through tools scoped to the user's permissions, and can only propose a change until an authorised user confirms it.",
+        "Added an AI assistant that can only reach data through tools scoped to the user's permissions. Any change it suggests stays a proposal until an authorised user confirms it.",
       ],
       how: "The unit wakes, connects over cellular (or satellite if cellular fails), sends a small CBOR message over CoAP and sleeps. The backend stores it by organisation and device, and the dashboard reads it over HTTPS.",
       result:
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     title: "Fitness Monitor, a step counter",
     tag: "Embedded firmware",
     when: "Embedded software course, 2026, team of three",
-    hook: "A step counter on FreeRTOS in C, written to a spec with unit tests and CI.",
+    hook: "A step counter written in C on FreeRTOS, built to a spec, with unit tests and CI.",
     stack: ["C", "FreeRTOS", "TI Tiva TM4C123", "unit testing", "CI", "UART"],
     demo: "steps",
     study: {
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         "Designed an LQR controller and a pole placement controller and compared them in simulation and against lab data.",
         "Extended the work to a three cart system.",
       ],
-      how: "The controller measures cart position, angle and both speeds, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort; pole placement picks them from where you want the closed loop poles to sit.",
+      how: "The controller measures the cart position, the pendulum angle and how fast each is changing, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort; pole placement picks them from where you want the closed loop poles to sit.",
       result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees, but the cart moved more than my simulation predicted.",
     },
     figures: [
