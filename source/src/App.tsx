@@ -64,6 +64,7 @@ function Top() {
   return (
     <header className={`top ${scrolled ? "scrolled" : ""}`}>
       <a className="wordmark" href="#/">Tony Tu</a>
+      <a className="top-work" href="#/" onClick={() => setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 60)}>Work</a>
       <nav>
         {areas.map((a, k) => <a key={a.id} href={`#/area/${a.id}`}><span>0{k + 1}</span><b>{a.title}</b><u>{a.title.split(" ")[0]}</u></a>)}
       </nav>
@@ -178,7 +179,13 @@ function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => 
       </header>
       <div className="pv-body">
       <div className="pv-media">
-        {p.figures?.length ? <Media figures={p.figures} onZoom={onZoom} /> : <Sheet p={p} />}
+        {(() => {
+          // Lead with a real photo when there is one. Otherwise lead with the illustration, clearly labelled, then the plots.
+          const hasPhoto = p.figures?.some((f) => f.src.endsWith(".jpg"));
+          const illo = !hasPhoto && projArt[p.id] ? [{ src: projArt[p.id], caption: "Illustration: AI-generated pixel art, not a photo of the build." }] : [];
+          const figs = [...illo, ...(p.figures ?? [])];
+          return <>{figs.length > 0 && <Media figures={figs} onZoom={onZoom} />}{!p.figures?.length && <Sheet p={p} />}</>;
+        })()}
       </div>
       <div className="pv-text">
         <section><h4>Problem</h4><p>{p.study.problem}</p></section>

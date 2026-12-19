@@ -199,8 +199,8 @@ export const projects: Project[] = [
       result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees, but the cart moved more than my simulation predicted.",
     },
     figures: [
-      { src: "images/pend-lqr.png", caption: "LQR: my simulation against the real rig for a cart step." },
-      { src: "images/pend-three_cart.png", caption: "Three cart system: simulated against real position." },
+      { src: "images/pend-lqr.png", caption: "Top: cart position after a step input. Bottom: pendulum angle. Blue is my simulation, red and orange are the real rig. The real cart overshoots more than the model." },
+      { src: "images/pend-three_cart.png", caption: "The third cart following a square wave: my model in blue, the real cart in orange. They track closely." },
     ],
   },
   {
@@ -225,7 +225,7 @@ export const projects: Project[] = [
       result: "On the real UR5 we got about 70% of the sequence working.",
     },
     figures: [
-      { src: "images/ur5-cost.png", caption: "Cost model: UR5 against a human operator over five years." },
+      { src: "images/ur5-cost.png", caption: "Left: total cost over five years for a human operator and the UR5. The lines cross at about 0.6 years. Right: cost per cup falling as the robot runs longer." },
     ],
   },
   {
@@ -250,8 +250,8 @@ export const projects: Project[] = [
       result: "Runs live on a webcam and recognises six gestures.",
     },
     figures: [
-      { src: "images/gesture-live.jpg", caption: "Live detection with landmarks." },
-      { src: "images/gesture-confusion.png", caption: "Confusion matrix on the test set." },
+      { src: "images/gesture-live.jpg", caption: "Live detection: the 21 hand landmarks, the gesture it read and its confidence." },
+      { src: "images/gesture-confusion.png", caption: "Each row is the true gesture and each column the prediction. Nearly everything sits on the diagonal. The main mix up is 20 frames of pointer right read as crossed." },
     ],
   },
   {
@@ -276,8 +276,8 @@ export const projects: Project[] = [
       result: "The Python and COMSOL models gave similar maximum temperatures over the day, and both converged at the expected order.",
     },
     figures: [
-      { src: "images/snow-python-comsol.png", caption: "Maximum temperature over the day: Python model against COMSOL." },
-      { src: "images/snow-convergence.png", caption: "Mesh convergence for linear, quadratic and cubic elements." },
+      { src: "images/snow-python-comsol.png", caption: "Hottest point in the snow over one day: my Python solver in blue, COMSOL in red. They stay within about 2 K of each other." },
+      { src: "images/snow-convergence.png", caption: "Error falling as the mesh gets finer. Steeper is better: slopes of about 2, 3 and 4 for linear, quadratic and cubic elements." },
     ],
   },
 ];
