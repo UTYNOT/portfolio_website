@@ -82,8 +82,8 @@ export const projects: Project[] = [
         "A base heater warms a container of viscous product from underneath. One probe cannot show where the heat goes, so it is hard to design a heater that heats evenly.",
       did: [
         "Designed a low cost thermocouple array that scales to 256 channels.",
-        "Designed the sensor PCB in KiCad and populated it. The board carries MAX31855 thermocouple chips, shift registers, regulators and IO expanders. An STM32F413 reads it over SPI.",
-        "Wrote MicroPython on the MCU to stream readings over UART.",
+        "Designed the sensor PCB in KiCad and populated it. The board carries MAX31855 thermocouple chips, shift registers, regulators and IO expanders. An STM32F413 reads the chips over SPI.",
+        "Wrote the MicroPython firmware that streams readings over UART.",
         "Wrote a browser app in JavaScript and Three.js that shows each thermocouple as a live, colour coded 3D cube, with calibration and replay.",
         "Built the 16 sensor version and tested it in a tank.",
       ],
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     study: {
       problem: "Build a robot that searches an arena on its own, tells weights apart from walls and obstacles, collects them and brings them back to its own base before time runs out.",
       did: [
-        "Proposed the collection drum in my concept design report. It works like a combine harvester reel, and the robot we built uses a drum of this kind.",
+        "Proposed the collection drum in my concept design report. It works like a combine harvester reel, and the robot we built uses this kind of drum.",
         "Wrote the sensor code: time of flight distance sensors on an I2C expander, the IMU and the colour sensor.",
         "Wrote the navigation code, including reversing and the return to base, which the robot finds by its colour.",
         "Worked on weight detection and the collection mechanism with the team.",
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     number: "05",
     title: "Fitness Monitor, a step counter",
     tag: "Embedded firmware",
-    when: "Embedded software course, 2026, team of three",
+    when: "Embedded software course, 2026",
     hook: "A step counter in C on FreeRTOS for a TI Tiva board, built in a team of three.",
     stack: ["C", "FreeRTOS", "TI Tiva TM4C123", "unit testing", "CI", "UART"],
     demo: "steps",
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         "Designed an LQR controller and a pole placement controller and compared them in simulation and against lab data.",
         "Extended the work to a three cart system.",
       ],
-      how: "The controller measures the cart position, the pendulum angle and how fast each is changing, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort; pole placement picks them from where you want the closed loop poles to sit.",
+      how: "The controller measures the cart position, the pendulum angle and how fast each is changing, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort. Pole placement picks them from where you want the closed loop poles to sit.",
       result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees, but the cart moved more than my simulation predicted.",
     },
     figures: [
@@ -224,7 +224,8 @@ export const projects: Project[] = [
     },
     flow: ["Measured points", "Machine frames", "Python tasks", "RoboDK check", "UR5 arm"],
     figures: [
-      { src: "images/ur5-cost.png", caption: "Left: total cost over five years for a human operator and the UR5. The lines cross at about 0.6 years. Right: cost per cup falling as the robot runs longer." },
+      { src: "images/ur5-cost-total.png", caption: "Cost model: total cost over five years for a human operator and the UR5. The lines cross at about 0.6 years." },
+      { src: "images/ur5-cost-cup.png", caption: "Cost model: cost per cup falls as the robot runs longer." },
     ],
   },
   {
@@ -291,7 +292,7 @@ export const more: More[] = [
   { area: "ai", title: "Hackathon LLM extension", tag: "4th of 18", text: "A Chrome extension that sends tab and microphone audio to an LLM. Built in a weekend with a teammate.", stack: "JavaScript, Python, LLM API" },
   { area: "embedded", title: "Line following robot sensor board", tag: "PCB design", text: "Sensor PCB for a line following robot, designed in KiCad. I designed the wheel and mounts in SolidWorks.", stack: "KiCad, SolidWorks" },
   { area: "embedded", title: "Lift controller", tag: "PLC", text: "Omron PLC program for a lift, with a scheduler that picks people up along the way.", stack: "Omron CX Programmer" },
-  { area: "embedded", title: "Go kart current mode controller", tag: "Power electronics", text: "A UC3843 current mode board so the pedal sets motor current. The PWM ran at 2.4 kHz against a 2.5 kHz target. We retuned the PI loop after it overshot.", stack: "UC3843, op amps, PI control, PCB design", images: ["images/gokart-pcb.jpg", "images/gokart-isense.jpg", "images/gokart-pwm.jpg"], imagesLabel: "Layout and scope captures" },
+  { area: "embedded", title: "Go kart current mode controller", tag: "Power electronics", text: "A UC3843 current mode control board that lets the pedal set the motor current. The PWM ran at 2.4 kHz against a 2.5 kHz target. We retuned the PI loop after it overshot.", stack: "UC3843, op amps, PI control, PCB design", images: ["images/gokart-pcb.jpg", "images/gokart-isense.jpg", "images/gokart-pwm.jpg"], imagesLabel: "Layout and scope captures" },
   { area: "embedded", title: "Wacky Racers: a head steered RC car", tag: "PCB and firmware", text: "A hat that steers an RC car when you tilt your head. I did most of the hat's PCB and firmware: accelerometer, radio link, low power mode.", stack: "SAM4S, C, ADXL345, nRF24L01, PCB design" },
   { area: "mechanical", title: "Bearing housing and shaft design", tag: "Machine design", text: "Shaft, bearing and housing for a chain driven rotating cage, drawn up in SolidWorks.", stack: "SolidWorks, machine elements", images: ["images/bearing-cad.jpg"], imagesLabel: "CAD" },
   { area: "mechanical", title: "Aluminium structure designed to fail at a predicted load", tag: "Design and test", text: "We predicted the load an aluminium structure would fail at. It failed within 25% of our prediction, which was the target.", stack: "SolidWorks, materials testing", images: ["images/alu-cad.jpg", "images/alu-dogbone.jpg"], imagesLabel: "CAD and test piece" },

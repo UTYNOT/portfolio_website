@@ -53,16 +53,20 @@ function Loader({ onDone }: { onDone: () => void }) {
 function Top({ area, hidden }: { area: Area | null; hidden: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [down, setDown] = useState(false);
+  const last = useRef(0);
   useEffect(() => {
     const f = () => {
       setScrolled(window.scrollY > 80);
+      setDown(window.scrollY > 200 && window.scrollY > last.current);
+      last.current = window.scrollY;
       setProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
     };
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <header className={`top ${scrolled ? "scrolled" : ""}`} inert={hidden ? true : undefined}>
+    <header className={`top ${scrolled ? "scrolled" : ""} ${down ? "down" : ""}`} inert={hidden ? true : undefined}>
       <a className="wordmark" href="#/">Tony Tu</a>
       <nav aria-label="Work areas">
         {areas.map((a, k) => <a key={a.id} href={`#/area/${a.id}`} aria-current={area === a.id ? "page" : undefined}><span>0{k + 1}</span><b>{a.title}</b><u>{a.title.split(" ")[0]}</u></a>)}
@@ -166,7 +170,7 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
         <div className="work-tags"><span className="ch">{p.tag}</span><span>{p.when}</span></div>
         <div className="pv-headgrid">
           <div>
-            <h2><Words text={p.title} /></h2>
+            <h1><Words text={p.title} /></h1>
             <p className="hook">{p.hook}</p>
             <p className="pv-stack"><span>Stack</span>{p.stack.join(" · ")}</p>
           </div>
@@ -181,7 +185,7 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
         {(() => {
           // Real photos and plots lead. A project with no photo also gets its illustration, clearly labelled, after them.
           const hasPhoto = p.figures?.some((f) => f.src.endsWith(".jpg"));
-          const illo = !hasPhoto && projArt[p.id] ? [{ src: projArt[p.id], caption: p.area === "ai" ? "Illustration: AI generated pixel art, not a picture of the real system." : "Illustration: AI generated pixel art, not a photo of the build." }] : [];
+          const illo = !hasPhoto && projArt[p.id] && p.id !== "assistant" ? [{ src: projArt[p.id], caption: p.area === "ai" ? "Illustration: AI generated pixel art, not a picture of the real system." : "Illustration: AI generated pixel art, not a photo of the build." }] : [];
           const figs = [...(p.figures ?? []), ...illo];
           return <>{(p.flow || !p.figures?.length) && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatMock />}</>;
         })()}
@@ -211,7 +215,7 @@ function Media({ figures, onZoom }: { figures: Fig[]; onZoom: (s: string, alt?: 
   const native = /qtech-bench|gesture-live/.test(f.src);
   return (
     <div className={`media ${on ? "on" : ""}`} ref={ref}>
-      <button className={`frame ${plot ? "plot" : ""} ${contain ? "contain" : ""} ${native ? "native" : ""}`} onClick={() => onZoom(f.src, f.caption)} aria-label="Enlarge picture">
+      <button className={`frame ${plot ? "plot" : ""} ${contain ? "contain" : ""} ${native ? "native" : ""}`} onClick={() => onZoom(f.src, f.caption)} aria-label={`Enlarge picture: ${f.caption}`}>
         <img key={f.src} src={f.src} alt="" />
         <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
       </button>
@@ -243,7 +247,7 @@ function Sheet({ p }: { p: Project }) {
           <div className="card">
             <div className="card-h"><span>Proposed change</span><span>procedure.docx · page 4</span></div>
             <p>Connector <del>CN-104</del> <ins>CN-118</ins></p>
-            <div className="card-f"><span className="ok">Approve</span><span>Reject</span><em>Nothing is written until an engineer approves</em></div>
+            <div className="card-f" aria-hidden="true"><span className="ok">Approve</span><span>Reject</span><em>Nothing is written until an engineer approves</em></div>
           </div>
         </div>
       </Reveal>
@@ -273,8 +277,8 @@ function HeatMock() {
   return (
     <Reveal className="sheet heatmock">
       <div className="sheet-head"><span>Illustration with made-up data</span><span>One square per sensor here. The real app draws 3D cubes.</span></div>
-      <div className="heatgrid" role="img" aria-label="Sixteen cubes in a four by four grid, shaded from deep red for cold to yellow for hot">
-        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b style={{ color: v > 55 ? "#1a1200" : "#fff", textShadow: v > 55 ? "none" : undefined }}>{v}°</b></i>)}
+      <div className="heatgrid" role="img" aria-label="Sixteen squares in a four by four grid, shaded from deep red for cold to yellow for hot">
+        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b>{v}°</b></i>)}
       </div>
     </Reveal>
   );
@@ -282,7 +286,7 @@ function HeatMock() {
 
 const stat: Record<string, string> = {
   assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% live accuracy", heat: "16 sensors tested, designed for 256",
-  steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees", ur5: "About 70% of the sequence on the real arm", snow: "Within about 2 K of COMSOL",
+  steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees", ur5: "About 70% of the sequence ran on the real arm", snow: "Within about 2 K of COMSOL",
 };
 
 
@@ -310,7 +314,7 @@ const timeline: { when: string; what: string; note: string; open?: string; to?: 
   { when: "2026", what: "Wacky Racers: a head steered RC car", note: "A hat that steers an RC car when you tilt your head.", to: "/area/embedded" },
   { when: "2026", what: "Balancing an inverted pendulum", note: "LQR and pole placement against the lab rig.", open: "pendulum" },
   { when: "2026", what: "UR5 coffee robot", note: "About 70% of the sequence ran on the real arm.", open: "ur5" },
-  { when: "2026", what: "Go kart current mode controller", note: "A UC3843 board so the pedal sets motor current.", to: "/area/embedded" },
+  { when: "2026", what: "Go kart current mode controller", note: "A UC3843 board that lets the pedal set the motor current.", to: "/area/embedded" },
   { when: "2026", what: "Openfield farm monitoring", note: "Farm sensors on one dashboard. In development.", to: "/area/ai" },
   { when: "2026", what: "Remote telemetry backend for QTech", note: "Honours project, in a team of five.", open: "qtech" },
   { when: "Nov 2026", what: "Offline AI assistant for engineers", note: "Summer intern at Argus ManuTech, where I work now.", open: "assistant" },

@@ -1023,7 +1023,7 @@ body {
 .pv-head {
   padding: clamp(40px, 7vw, 110px) 0 clamp(26px, 4vw, 56px);
 }
-.pv-head h2 {
+.pv-head :is(h1, h2) {
   font-size: clamp(44px, 8.4vw, 150px);
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -1201,7 +1201,7 @@ body {
 .pv-head {
   padding: clamp(30px, 4.5vw, 70px) 0 clamp(22px, 3vw, 40px);
 }
-.pv-head h2 {
+.pv-head :is(h1, h2) {
   font-size: clamp(40px, 6vw, 88px);
 }
 .pv-spec dt {
@@ -3526,4 +3526,48 @@ h2.acards-h {
   .apage .acards:not(.small) > .acard:only-child > :nth-child(3) { grid-column: 2; grid-row: 3; }
   .apage .acards:not(.small) > .acard:only-child > :nth-child(4) { grid-column: 2; grid-row: 4; }
   .apage .acards:not(.small) > .acard:only-child > :nth-child(5) { grid-column: 2; grid-row: 5; }
+}
+
+/* --- review round 8 --- */
+.heatgrid b {
+  background: rgba(7, 9, 13, 0.72);
+  padding: 2px 4px;
+  color: #fff;
+  text-shadow: none;
+}
+@media (max-width: 900px) {
+  .pv-text section,
+  .pv-spec dd {
+    max-width: 68ch;
+  }
+  .top.down nav {
+    display: none !important;
+  }
+}
+@media (min-width: 901px) {
+  .pv-text {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+  .pv-media .illo-only {
+    margin-left: 0;
+  }
+}
+@media (max-width: 599px) {
+  .sheet.flow li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  /* pictures open wider than the screen so plots can be read by dragging sideways */
+  .lightbox {
+    display: block;
+    overflow: auto;
+    padding: 70px 12px 24px;
+  }
+  .lightbox img {
+    max-height: none;
+    max-width: none;
+    width: 190vw;
+    height: auto;
+  }
 }
