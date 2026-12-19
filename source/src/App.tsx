@@ -83,7 +83,6 @@ const spots: { x: number; y: number; label: string; sub: string; to: string }[] 
   { x: 0.475, y: 0.37, label: "UR5 coffee robot", sub: "Robotics and control", to: "/ur5" },
   { x: 0.89, y: 0.42, label: "AI and software", sub: "5 projects", to: "/area/ai" },
   { x: 0.74, y: 0.4, label: "Electrical and embedded", sub: "6 projects", to: "/area/embedded" },
-  { x: 0.165, y: 0.31, label: "Mechanical and modelling", sub: "3 projects", to: "/area/mechanical" },
 ];
 
 function Hero({ ready }: { ready: boolean }) {
@@ -135,7 +134,7 @@ function Hero({ ready }: { ready: boolean }) {
             <a className="btn solid big" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>See my work ↓</a>
             <a className="btn big" href={`mailto:${profile.email}`}>Email me</a>
           </div>
-          <span className="hero-hint">Or click anything glowing on the bench</span>
+          <span className="hero-hint">Or pick anything glowing on the bench</span>
         </div>
       </div>
     </section>
@@ -264,7 +263,7 @@ function Sheet({ p }: { p: Project }) {
 }
 
 const stat: Record<string, string> = {
-  assistant: "Answers cite file and page", qtech: "Docker on AWS EC2", hand: "93.8% accuracy", heat: "16 sensors built",
+  assistant: "Answers cite file and page", qtech: "Docker on AWS EC2", hand: "93.8% accuracy", heat: "16 channels tested, scales to 256",
   steps: "Team of three", robocup: "8th of 40 teams", pendulum: "Model against lab rig", ur5: "About 70% on the real arm", snow: "Python against COMSOL",
 };
 
@@ -318,9 +317,9 @@ function Timeline({ onOpen }: { onOpen: (id: string) => void }) {
     return () => { removeEventListener("scroll", f); removeEventListener("resize", f); };
   }, []);
   return (
-    <section className="tl" id="timeline" ref={ref} style={{ ["--tlh" as string]: `${timeline.length * 22 + 100}vh` }}>
+    <section className="tl" id="timeline" ref={ref} style={{ ["--tlh" as string]: `${timeline.length * 18 + 100}vh` }}>
       <div className="tl-pin">
-        <div className="tl-head"><h2>So far</h2><p>2022 to now · {timeline.length} entries · <span className="tl-hint">keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
+        <div className="tl-head"><h2>So far</h2><p>2022 to now · {timeline.length} entries<span className="tl-hint"> · keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
         <div className="tl-rail"><i /></div>
         <div className="tl-track" ref={track}>
           {timeline.map((t, n) => (
@@ -461,18 +460,12 @@ export default function App() {
             <div><dt>Currently in</dt><dd>Christchurch</dd></div>
             <div><dt>Degree</dt><dd>BE (Hons) Mechatronics, 2026</dd></div>
             <div><dt>Now</dt><dd>Engineering intern, Argus ManuTech</dd></div>
-            <div><dt>Works in</dt><dd>Python, C and C++, JavaScript</dd></div>
+            {skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(", ")}</dd></div>)}
           </dl>
         </section>
 
         <Timeline onOpen={go} />
 
-        <section className="two one">
-          <div>
-            <div className="eyebrow">Tools</div>
-            {skills.map((s) => <Reveal className="skillrow" key={s.group}><b>{s.group}</b><p>{s.items.join(", ")}</p></Reveal>)}
-          </div>
-        </section>
 
       </main>
       )}
@@ -481,10 +474,10 @@ export default function App() {
         <img className="bay-img" src="images/k-bay.jpg" alt="" loading="lazy" />
         <div className="eyebrow">Contact</div>
         <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a className="gh" href={profile.github} target="_blank" rel="noreferrer">GitHub: UTYNOT ↗</a>
         <nav className="foot-nav">{areas.map((x) => <a key={x.id} href={`#/area/${x.id}`}>{x.title}</a>)}<a href="#/">Home</a></nav>
         <div className="foot-row">
           <span>Illustrations are AI-generated pixel art, made with Kling from my own photos. Real photos and plots are inside each project.</span>
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </footer>
 
