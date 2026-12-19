@@ -3341,3 +3341,111 @@ a.acard {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* --- review round 6 --- */
+@media (hover: hover) and (max-width: 900px) {
+  .tl-track {
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue) transparent;
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .apage-head {
+    padding-top: 44px;
+  }
+}
+.heatgrid {
+  margin: 0 auto;
+}
+.pv-media .illo-only {
+  margin-left: auto;
+  margin-right: auto;
+}
+.acard-photos button {
+  width: 76px;
+  height: 56px;
+}
+.acards.small {
+  align-items: start;
+}
+.acards-h span {
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+.cap-hint {
+  font-style: normal;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.card-f span {
+  cursor: default;
+}
+/* arrows between the steps of a flow panel */
+.sheet.flow li {
+  position: relative;
+}
+.sheet.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  font: 400 13px/1 var(--mono);
+  color: var(--blue-2);
+}
+@media (min-width: 600px) {
+  .sheet.flow ol:has(li:nth-child(5):last-child) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+/* Area pages: main cards size to how many there are */
+@media (min-width: 901px) {
+  .apage .acards:not(.small):has(> .acard:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .apage .acards:not(.small):has(> .acard:nth-child(2):last-child) .acard-pic {
+    aspect-ratio: 2 / 1;
+  }
+  .apage .acards:not(.small):has(> .acard:only-child) {
+    grid-template-columns: 1fr;
+  }
+  .apage .acards:not(.small) > .acard:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-content: center;
+  }
+  .apage .acards:not(.small) > .acard:only-child .acard-pic {
+    grid-row: 1 / span 5;
+    aspect-ratio: 2 / 1;
+  }
+  .apage .acards:not(.small) > .acard:only-child > :not(.acard-pic) {
+    grid-column: 2;
+  }
+  .apage .acards.small:has(> .acard:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .apage .acards.small:has(> .acard:nth-child(2):last-child) .acard.flat {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+  .apage .acards.small:has(> .acard:nth-child(2):last-child) .acard-pic {
+    grid-row: 1 / span 6;
+  }
+  .apage .acards.small:has(> .acard:nth-child(2):last-child) .acard.flat > :not(.acard-pic) {
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .acards.small .illo {
+    display: none;
+  }
+}
+@media (min-width: 481px) {
+  .acards-h span {
+    display: none;
+  }
+}

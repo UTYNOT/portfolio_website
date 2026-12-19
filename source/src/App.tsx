@@ -80,7 +80,7 @@ function Top({ area }: { area: Area | null }) {
 const spots: { x: number; y: number; label: string; sub: string; to: string }[] = [
   { x: 0.49, y: 0.6, label: "Thermocouple array", sub: "16 sensors tested", to: "/heat" },
   { x: 0.67, y: 0.7, label: "RoboCup robot", sub: "8th of 40 teams", to: "/robocup" },
-  { x: 0.475, y: 0.37, label: "UR5 coffee robot", sub: "About 70% on the real arm", to: "/ur5" },
+  { x: 0.475, y: 0.37, label: "UR5 coffee robot", sub: "About 70% ran on the real arm", to: "/ur5" },
   { x: 0.89, y: 0.42, label: "AI and software", sub: "5 projects", to: "/area/ai" },
   { x: 0.74, y: 0.4, label: "Electrical and embedded", sub: "6 projects", to: "/area/embedded" },
 ];
@@ -182,9 +182,9 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
         {(() => {
           // Real photos and plots lead. A project with no photo also gets its illustration, clearly labelled, after them.
           const hasPhoto = p.figures?.some((f) => f.src.endsWith(".jpg"));
-          const illo = !hasPhoto && projArt[p.id] ? [{ src: projArt[p.id], caption: "Illustration: AI generated pixel art, not a photo of the build." }] : [];
+          const illo = !hasPhoto && projArt[p.id] ? [{ src: projArt[p.id], caption: p.area === "ai" ? "Illustration: AI generated pixel art, not a picture of the real system." : "Illustration: AI generated pixel art, not a photo of the build." }] : [];
           const figs = [...(p.figures ?? []), ...illo];
-          return <>{!p.figures?.length && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatMock />}</>;
+          return <>{(p.flow || !p.figures?.length) && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatMock />}</>;
         })()}
       </div>
       <div className="pv-text">
@@ -217,10 +217,10 @@ function Media({ figures, onZoom }: { figures: Fig[]; onZoom: (s: string, alt?: 
         <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
       </button>
       <div className="media-foot">
-        <span className="cap">{figures.length > 1 && <>{i + 1} / {figures.length} · </>}{f.caption}</span>
+        <span className="cap">{figures.length > 1 && <>{i + 1} / {figures.length} · </>}{f.caption} <i className="cap-hint">Select the picture to enlarge it.</i></span>
         {figures.length > 1 && (
           <div className="thumbs">
-            {figures.map((g, k) => <button key={g.src} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={g.caption}><img src={g.src} alt="" loading="lazy" className={g.src.endsWith(".png") && !/drum|flowchart/.test(g.src) ? "plot" : ""} /></button>)}
+            {figures.map((g, k) => <button key={g.src} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={g.caption} aria-pressed={k === i}><img src={g.src} alt="" loading="lazy" className={g.src.endsWith(".png") && !/drum|flowchart/.test(g.src) ? "plot" : ""} /></button>)}
           </div>
         )}
       </div>
@@ -253,7 +253,7 @@ function Sheet({ p }: { p: Project }) {
   if (!p.flow) return null;
   return (
     <Reveal className="sheet flow">
-      <div className="sheet-head"><span>How the data flows</span><span>{p.tag}</span></div>
+      <div className="sheet-head"><span>{p.id === "ur5" ? "How a task reaches the arm" : "How the data flows"}</span><span>Step by step</span></div>
       <ol>
         {p.flow.map((d, k) => <li key={d}><b>{String(k + 1).padStart(2, "0")}</b><span>{d}</span></li>)}
       </ol>
@@ -273,9 +273,9 @@ function HeatMock() {
   const t = [22, 24, 27, 31, 25, 30, 38, 46, 29, 41, 58, 71, 33, 52, 76, 94];
   return (
     <Reveal className="sheet heatmock">
-      <div className="sheet-head"><span>Illustration with made-up data</span><span>One cube per sensor, coloured by temperature</span></div>
+      <div className="sheet-head"><span>Illustration with made-up data</span><span>One square per sensor here. The real app draws 3D cubes.</span></div>
       <div className="heatgrid" role="img" aria-label="Sixteen cubes in a four by four grid, shaded from deep red for cold to yellow for hot">
-        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b>{v}°</b></i>)}
+        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b style={{ color: v > 55 ? "#1a1200" : "#fff", textShadow: v > 55 ? "none" : undefined }}>{v}°</b></i>)}
       </div>
     </Reveal>
   );
@@ -283,7 +283,7 @@ function HeatMock() {
 
 const stat: Record<string, string> = {
   assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% accuracy", heat: "16 sensors tested, designed for 256",
-  steps: "Automated tests in CI", robocup: "8th of 40 teams", pendulum: "LQR held within a few degrees", ur5: "About 70% on the real arm", snow: "Within about 2 K of COMSOL",
+  steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees", ur5: "About 70% of the sequence on the real arm", snow: "Within about 2 K of COMSOL",
 };
 
 
@@ -304,7 +304,7 @@ const timeline: { when: string; what: string; note: string; open?: string; to?: 
   { when: "2025", what: "Aluminium structure", note: "Designed, built and load tested. It failed within 25% of the load we predicted, which was the target.", to: "/area/mechanical" },
   { when: "2025", what: "Snow in the sunshine", note: "A 2D heat solver in Python, checked against COMSOL.", open: "snow" },
   { when: "2025", what: "RoboCup weight collecting robot", note: "Team of three. Placed 8th of 40.", open: "robocup" },
-  { when: "Nov 2025", what: "Thermocouple array and 3D heat view", note: "Summer intern at Argus ManuTech. 16 sensors built.", open: "heat" },
+  { when: "Nov 2025", what: "Thermocouple array and 3D heat view", note: "Summer intern at Argus ManuTech. 16 sensors built and tested.", open: "heat" },
   { when: "Feb 2026", what: "Part time engineering intern", note: "Kept working at Argus ManuTech through my final year." },
   { when: "2026", what: "Hand gesture control", note: "Computer vision course. 93.8% accuracy live.", open: "hand" },
   { when: "2026", what: "Fitness Monitor, a step counter", note: "FreeRTOS firmware in C, in a team of three.", open: "steps" },
@@ -338,7 +338,7 @@ function Timeline() {
   return (
     <section className="tl" id="timeline" ref={ref} style={{ ["--tlh" as string]: `${timeline.length * 6 + 100}vh` }}>
       <div className="tl-pin">
-        <div className="tl-head"><h2>My path so far</h2><p>2022 to now · {timeline.length} entries<span className="tl-hint"> · keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
+        <div className="tl-head"><h2>My path so far</h2><p>2022 to now · {timeline.length} entries · pictures are illustrations<span className="tl-hint">· keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
         <div className="tl-rail"><i /></div>
         <div className="tl-track" ref={track}>
           {timeline.map((t, n) => (
@@ -363,13 +363,13 @@ function Timeline() {
   );
 }
 
-function AreaPage({ id, onZoom }: { id: Area; onZoom: (s: string, alt?: string) => void }) {
+function AreaPage({ id, hidden, onZoom }: { id: Area; hidden: boolean; onZoom: (s: string, alt?: string) => void }) {
   const k = areas.findIndex((x) => x.id === id), ar = areas[k];
   const list = projects.filter((p) => p.area === id), small = more.filter((m) => m.area === id);
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
   const next = areas[(k + 1) % areas.length];
   return (
-    <main className="apage" key={id} id="work">
+    <main className="apage" key={id} id="work" inert={hidden ? true : undefined}>
       <header className="apage-head">
         <a className="btn" href="#/">← Home</a>
         <div className="apage-title">
@@ -391,7 +391,7 @@ function AreaPage({ id, onZoom }: { id: Area; onZoom: (s: string, alt?: string) 
       </section>
       {small.length > 0 && (
         <>
-          <div className="acards-h">Smaller projects</div>
+          <div className="acards-h">Smaller projects<span> · pictures are illustrations</span></div>
           <section className="acards small">
             {small.map((m) => {
               const pic = tlArt[m.title] ?? m.images?.[0];
@@ -447,7 +447,7 @@ export default function App() {
       <a className="skip" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView(); }}>Skip to the work</a>
       <Loader onDone={() => setReady(true)} />
       <Top area={route.area} />
-      {route.area ? <AreaPage id={route.area} onZoom={setZoom} /> : (
+      {route.area ? <AreaPage id={route.area} hidden={!!open} onZoom={setZoom} /> : (
       <main inert={open ? true : undefined}>
         <Hero ready={ready} />
 
@@ -502,7 +502,7 @@ export default function App() {
       </main>
       )}
 
-      <footer className="footer bay">
+      <footer className="footer bay" inert={open ? true : undefined}>
         <img className="bay-img" src={route.area ? "images/k-hills.jpg" : "images/k-bay.jpg"} alt="" loading="lazy" />
         <div className="eyebrow">Contact</div>
         <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>

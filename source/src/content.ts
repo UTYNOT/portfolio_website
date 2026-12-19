@@ -74,7 +74,7 @@ export const projects: Project[] = [
     title: "Thermocouple array and 3D heat view",
     tag: "Embedded and visualisation",
     when: "Argus ManuTech, Nov 2025 to Feb 2026",
-    hook: "A sensor array that shows how heat moves through viscous products, so heaters can be designed to heat more evenly.",
+    hook: "A sensor array that shows how heat moves through viscous products, so heaters can be designed to warm them more evenly.",
     stack: ["KiCad", "STM32F413", "MAX31855", "MicroPython", "UART", "JavaScript", "Three.js"],
     demo: "heat",
     study: {
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     tag: "Honours project",
     when: "University of Canterbury, 2026",
     hook: "A cloud backend for low power telemetry units at remote sites, built in a team of five.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "AWS EC2", "CoAP", "CBOR", "LLM tools"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "AWS EC2", "CoAP", "CBOR", "LLM tool calling"],
     demo: "qtech",
     study: {
       problem:
@@ -222,6 +222,7 @@ export const projects: Project[] = [
       how: "Each machine has a frame found from measured points. Tasks are written relative to those frames in Python, checked in RoboDK, then sent to the arm.",
       result: "About 70% of the 22 task sequence worked on the real UR5.",
     },
+    flow: ["Measured points", "Machine frames", "Python tasks", "RoboDK check", "UR5 arm"],
     figures: [
       { src: "images/ur5-cost.png", caption: "Left: total cost over five years for a human operator and the UR5. The lines cross at about 0.6 years. Right: cost per cup falling as the robot runs longer." },
     ],
