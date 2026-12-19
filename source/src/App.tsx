@@ -50,7 +50,7 @@ function Loader({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Top({ area }: { area: Area | null }) {
+function Top({ area, hidden }: { area: Area | null; hidden: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -62,9 +62,8 @@ function Top({ area }: { area: Area | null }) {
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <header className={`top ${scrolled ? "scrolled" : ""}`}>
+    <header className={`top ${scrolled ? "scrolled" : ""}`} inert={hidden ? true : undefined}>
       <a className="wordmark" href="#/">Tony Tu</a>
-      <a className="top-work" href="#/" onClick={() => setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 60)}>Work</a>
       <nav aria-label="Work areas">
         {areas.map((a, k) => <a key={a.id} href={`#/area/${a.id}`} aria-current={area === a.id ? "page" : undefined}><span>0{k + 1}</span><b>{a.title}</b><u>{a.title.split(" ")[0]}</u></a>)}
       </nav>
@@ -169,11 +168,11 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
           <div>
             <h2><Words text={p.title} /></h2>
             <p className="hook">{p.hook}</p>
+            <p className="pv-stack"><span>Stack</span>{p.stack.join(" · ")}</p>
           </div>
           <dl className="pv-spec">
             <dt>Key result</dt><dd className="pv-stat">{stat[p.id]}</dd>
             <dt>In short</dt><dd>{p.study.result}</dd>
-            <dt>Stack</dt><dd className="mono">{p.stack.join(" · ")}</dd>
           </dl>
         </div>
       </header>
@@ -213,7 +212,7 @@ function Media({ figures, onZoom }: { figures: Fig[]; onZoom: (s: string, alt?: 
   return (
     <div className={`media ${on ? "on" : ""}`} ref={ref}>
       <button className={`frame ${plot ? "plot" : ""} ${contain ? "contain" : ""} ${native ? "native" : ""}`} onClick={() => onZoom(f.src, f.caption)} aria-label="Enlarge picture">
-        <img key={f.src} src={f.src} alt={f.caption} />
+        <img key={f.src} src={f.src} alt="" />
         <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
       </button>
       <div className="media-foot">
@@ -234,7 +233,7 @@ function Sheet({ p }: { p: Project }) {
   if (p.id === "assistant") {
     return (
       <Reveal className="sheet mock">
-        <div className="sheet-head"><span>Illustration with made-up data</span><span>Real screens hold customer documents</span></div>
+        <div className="sheet-head"><span>Illustration with made-up data</span><span>The real screens show customer documents, so this is a mock</span></div>
         <div className="chat">
           <div className="q">Which drawing revision should the test procedure match?</div>
           <div className="a">
@@ -282,7 +281,7 @@ function HeatMock() {
 }
 
 const stat: Record<string, string> = {
-  assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% accuracy", heat: "16 sensors tested, designed for 256",
+  assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% live accuracy", heat: "16 sensors tested, designed for 256",
   steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees", ur5: "About 70% of the sequence on the real arm", snow: "Within about 2 K of COMSOL",
 };
 
@@ -295,7 +294,7 @@ const portrait = "images/k-me.jpg";
 
 const doorArt: Record<string, string> = { ai: "images/k-door-ai.jpg", embedded: "images/k-door-emb.jpg", robotics: "images/k-door-rob.jpg", mechanical: "images/k-door-mech.jpg" };
 const projArt: Record<string, string> = { heat: "images/k-heat.jpg", robocup: "images/k-robot.jpg", ur5: "images/k-ur5.jpg", pendulum: "images/k-pendulum.jpg", steps: "images/k-steps.jpg", hand: "images/k-hand.jpg", qtech: "images/k-qtech.jpg", assistant: "images/k-assistant.jpg", snow: "images/k-snow.jpg" };
-const tlArt: Record<string, string> = { "Started a BE (Hons) in Mechatronics": "images/k-uc.jpg", "Part time engineering intern": "images/k-scene.jpg", "Openfield farm monitoring": "images/k-openfield.jpg", "Lift controller": "images/k-elevator.jpg", "Line following robot sensor board": "images/k-linebot.jpg", "Hackathon LLM extension": "images/k-hackathon.jpg", "Aluminium structure": "images/k-alu.jpg", "Aluminium structure designed to fail at a predicted load": "images/k-alu.jpg", "Go kart current mode controller": "images/k-kart.jpg", "Wacky Racers: a head steered RC car": "images/k-wacky.jpg", "Bearing housing and shaft design": "images/k-shaft.jpg" };
+const tlArt: Record<string, string> = { "Started a BE (Hons) in Mechatronics": "images/k-uc.jpg", "Part time engineering intern": "images/k-laptop.jpg", "Openfield farm monitoring": "images/k-openfield.jpg", "Lift controller": "images/k-elevator.jpg", "Line following robot sensor board": "images/k-linebot.jpg", "Hackathon LLM extension": "images/k-hackathon.jpg", "Aluminium structure": "images/k-alu.jpg", "Aluminium structure designed to fail at a predicted load": "images/k-alu.jpg", "Go kart current mode controller": "images/k-kart.jpg", "Wacky Racers: a head steered RC car": "images/k-wacky.jpg", "Bearing housing and shaft design": "images/k-shaft.jpg" };
 
 const timeline: { when: string; what: string; note: string; open?: string; to?: string }[] = [
   { when: "2022", what: "Started a BE (Hons) in Mechatronics", note: "University of Canterbury, on the Go Waitaha Canterbury Scholarship." },
@@ -339,6 +338,7 @@ function Timeline() {
     <section className="tl" id="timeline" ref={ref} style={{ ["--tlh" as string]: `${timeline.length * 6 + 100}vh` }}>
       <div className="tl-pin">
         <div className="tl-head"><h2>My path so far</h2><p>2022 to now · {timeline.length} entries · pictures are illustrations<span className="tl-hint">· keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
+        <div className="tl-step"><button className="btn" aria-label="Earlier entries" onClick={() => track.current?.scrollBy({ left: -340, behavior: "smooth" })}>←</button><button className="btn" aria-label="Later entries" onClick={() => track.current?.scrollBy({ left: 340, behavior: "smooth" })}>→</button></div>
         <div className="tl-rail"><i /></div>
         <div className="tl-track" ref={track}>
           {timeline.map((t, n) => (
@@ -378,6 +378,7 @@ function AreaPage({ id, hidden, onZoom }: { id: Area; hidden: boolean; onZoom: (
           <p>{ar.blurb}</p>
         </div>
       </header>
+      <h2 className="vh">Main projects</h2>
       <section className="acards">
         {list.map((p) => (
           <a className="acard" key={p.id} href={`#/${p.id}`}>
@@ -391,7 +392,7 @@ function AreaPage({ id, hidden, onZoom }: { id: Area; hidden: boolean; onZoom: (
       </section>
       {small.length > 0 && (
         <>
-          <div className="acards-h">Smaller projects<span> · pictures are illustrations</span></div>
+          <h2 className="acards-h">Smaller projects<span> · pictures are illustrations</span></h2>
           <section className="acards small">
             {small.map((m) => {
               const pic = tlArt[m.title] ?? m.images?.[0];
@@ -446,7 +447,7 @@ export default function App() {
     <>
       <a className="skip" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView(); }}>Skip to the work</a>
       <Loader onDone={() => setReady(true)} />
-      <Top area={route.area} />
+      <Top area={route.area} hidden={!!open} />
       {route.area ? <AreaPage id={route.area} hidden={!!open} onZoom={setZoom} /> : (
       <main inert={open ? true : undefined}>
         <Hero ready={ready} />
@@ -483,7 +484,7 @@ export default function App() {
           <div className="about-k">About</div>
           <h2 className="about-h"><Words text="I'm Tony, a Mechatronics Engineer." /></h2>
           <div className="about-t">
-            <Reveal><p>I finished my BE (Hons) at the University of Canterbury in 2026. I like working where software meets hardware. One month that is a circuit board and its firmware, and the next it is an AI tool or a robot.</p></Reveal>
+            <Reveal><p>I finished my BE (Hons) at the University of Canterbury in 2026. I like working where software meets hardware. One month I am working on a circuit board and its firmware, and the next on an AI tool or a robot.</p></Reveal>
             <Reveal><p>I learn fastest by building the whole thing and testing it on something real.</p></Reveal>
             <Reveal><p>I am looking for a graduate or junior AI engineering role in New Zealand or Australia.</p></Reveal>
           </div>

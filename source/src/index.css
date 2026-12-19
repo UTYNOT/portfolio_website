@@ -2847,7 +2847,7 @@ button.acard-pic {
     display: none;
   }
   .tl-head p::after {
-    content: " · swipe →";
+    content: "swipe →";
     color: var(--blue-2);
   }
   .about {
@@ -3366,9 +3366,6 @@ a.acard {
   width: 76px;
   height: 56px;
 }
-.acards.small {
-  align-items: start;
-}
 .acards-h span {
   text-transform: none;
   letter-spacing: 0;
@@ -3448,4 +3445,85 @@ a.acard {
   .acards-h span {
     display: none;
   }
+}
+
+/* --- review round 7 --- */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+h2.acards-h {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.pv-stack {
+  margin-top: 18px;
+  font: 400 13px/1.6 var(--mono);
+  color: #9aa3b5;
+  max-width: 62ch;
+}
+.pv-stack span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin-bottom: 4px;
+}
+.pv-media .sheet + div {
+  margin-top: 22px;
+}
+.acard.flat em.mono {
+  margin-top: auto;
+}
+.tl-step {
+  display: none;
+}
+@media (max-width: 900px) {
+  .spot,
+  .hero-hint {
+    display: none !important;
+  }
+  .tl-step {
+    display: flex;
+    gap: 8px;
+    padding: 0 var(--pad) 12px;
+  }
+  .tl-step .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .top nav a {
+    padding: 13px 4px 13px 0;
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .apage .acards.small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 600px) {
+  .apage .acards:not(.small):has(> .acard:only-child) {
+    grid-template-columns: 1fr !important;
+  }
+  .apage .acards:not(.small) > .acard:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: clamp(22px, 3vw, 40px);
+    row-gap: 8px;
+  }
+  .apage .acards:not(.small) > .acard:only-child .acard-pic {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+  .apage .acards:not(.small) > .acard:only-child > :nth-child(2) { grid-column: 2; grid-row: 2; }
+  .apage .acards:not(.small) > .acard:only-child > :nth-child(3) { grid-column: 2; grid-row: 3; }
+  .apage .acards:not(.small) > .acard:only-child > :nth-child(4) { grid-column: 2; grid-row: 4; }
+  .apage .acards:not(.small) > .acard:only-child > :nth-child(5) { grid-column: 2; grid-row: 5; }
 }
