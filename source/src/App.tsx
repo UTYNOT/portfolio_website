@@ -172,7 +172,7 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
           <div>
             <h1><Words text={p.title} /></h1>
             <p className="hook">{p.hook}</p>
-            <p className="pv-stack"><span>Stack</span>{p.stack.join(" · ")}</p>
+            <p className="pv-stack"><span>Stack</span>{p.stack.map((x) => <i key={x}>{x}</i>)}</p>
           </div>
           <dl className="pv-spec">
             <dt>Key result</dt><dd className="pv-stat">{stat[p.id]}</dd>
@@ -191,9 +191,9 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
         })()}
       </div>
       <div className="pv-text">
-        <section><h3>Problem</h3><p>{p.study.problem}</p></section>
-        <section><h3>What I did</h3><ul>{p.study.did.map((d) => <li key={d}>{d}</li>)}</ul></section>
-        <section><h3>How it works</h3><p>{p.study.how}</p></section>
+        <section><h2>Problem</h2><p>{p.study.problem}</p></section>
+        <section><h2>What I did</h2><ul>{p.study.did.map((d) => <li key={d}>{d}</li>)}</ul></section>
+        <section><h2>How it works</h2><p>{p.study.how}</p></section>
       </div>
       </div>
       <div className="pv-ask"><span>Want the details on this one?</span><a className="btn solid big" href={`mailto:${profile.email}?subject=${encodeURIComponent(p.title)}`}>Email me about it</a></div>
@@ -265,7 +265,7 @@ function Sheet({ p }: { p: Project }) {
 }
 
 const hasPhotos = (p: Project) => !!p.figures?.some((f) => f.src.endsWith(".jpg"));
-const inside = (p: Project) => (hasPhotos(p) ? "Photos inside" : p.figures?.length ? "Plots inside" : "");
+const inside = (p: Project) => (p.id === "hand" ? "Screenshot and plot inside" : hasPhotos(p) ? "Photos inside" : p.figures?.length ? "Plots inside" : "");
 // Keeps the arrow on the same line as the last word of a title (joined with a non-breaking space).
 function WithArrow({ text }: { text: string }) {
   return <>{text}{"\u00a0"}→</>;
@@ -286,7 +286,7 @@ function HeatMock() {
 
 const stat: Record<string, string> = {
   assistant: "Answers cite file and page", qtech: "Real hardware to cloud dashboard", hand: "93.8% live accuracy", heat: "16 sensors tested, designed for 256",
-  steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees", ur5: "About 70% of the sequence ran on the real arm", snow: "Within about 2 K of COMSOL",
+  steps: "Working step counter, tests in CI", robocup: "8th of 40 teams", pendulum: "LQR kept the pendulum within a few degrees of upright", ur5: "About 70% of the sequence ran on the real arm", snow: "Within about 2 K of COMSOL",
 };
 
 
@@ -317,7 +317,7 @@ const timeline: { when: string; what: string; note: string; open?: string; to?: 
   { when: "2026", what: "Go kart current mode controller", note: "A UC3843 board that lets the pedal set the motor current.", to: "/area/embedded" },
   { when: "2026", what: "Openfield farm monitoring", note: "Farm sensors on one dashboard. In development.", to: "/area/ai" },
   { when: "2026", what: "Remote telemetry backend for QTech", note: "Honours project, in a team of five.", open: "qtech" },
-  { when: "Nov 2026", what: "Offline AI assistant for engineers", note: "Summer intern at Argus ManuTech, where I work now.", open: "assistant" },
+  { when: "Nov 2026", what: "Offline AI assistant for engineers", note: "My current project at Argus ManuTech.", open: "assistant" },
 ];
 
 // Scrolling down moves the timeline sideways: the section is tall, its content is pinned,

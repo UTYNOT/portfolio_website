@@ -57,7 +57,7 @@ export const projects: Project[] = [
       did: [
         "Talked with operators and engineers first to find out what was missing from their work instructions and what slowed them down.",
         "Built the assistant in Python on local models through Ollama, with retrieval augmented generation over a SQLite vector index.",
-        "Wrote the tools it calls to look things up, compare documents, check a document against its drawing and fill in tables.",
+        "Wrote the tools the model calls: look things up, compare documents, check a document against its drawing, and fill in tables.",
         "Made every answer show the file and page it came from, so engineers can check it.",
         "Made every proposed Word edit wait on an approval card until an engineer accepts it.",
         "Set up tests on mock projects and held one project back to use only for scoring.",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     figures: [
       { src: "images/heat-box.jpg", caption: "The finished enclosure." },
       { src: "images/heat-pcb.jpg", caption: "The sensor PCB on the bench." },
-      { src: "images/heat-inside.jpg", caption: "Inside the enclosure." },
+      { src: "images/heat-inside.jpg", caption: "Inside the enclosure: the STM32F413 Nucleo board that reads the sensor PCB." },
     ],
   },
   {
@@ -143,7 +143,7 @@ export const projects: Project[] = [
         "QTech hosted everything locally and wanted to move to the cloud. Their units sit at remote sites and send data over cellular, with satellite as a fallback. Every byte costs money.",
       did: [
         "Designed the backend and deployed it as Docker containers on AWS EC2, using FastAPI and PostgreSQL.",
-        "Built the endpoint that receives small CBOR messages from the units over CoAP, and served the dashboard over HTTPS.",
+        "Built the endpoint that receives small CBOR messages from the units over CoAP. Served the dashboard over HTTPS.",
         "Worked with the team to bring up cellular communications on an existing device with modem AT commands, so we could post real test data.",
         "Added an AI assistant that can only reach data through tools scoped to the user's permissions. Any change it suggests stays a proposal until an authorised user confirms it.",
       ],
@@ -172,7 +172,7 @@ export const projects: Project[] = [
         "Set task priorities, wrote the decision record for them, and fixed the CI pipeline.",
       ],
       how: "Accelerometer readings are smoothed with a moving average, then the size of the acceleration is compared with two thresholds. Crossing the upper one counts a step. The reading has to drop below the lower one before the next step can count, so one bounce is never counted twice.",
-      result: "A working step counter, built to the spec, with automated tests running in CI.",
+      result: "It counts a step each time the smoothed acceleration crosses the upper threshold. The automated tests run in CI.",
     },
     flow: ["Accelerometer", "Moving average", "Two thresholds", "Step count"],
   },
@@ -194,7 +194,7 @@ export const projects: Project[] = [
         "Extended the work to a three cart system.",
       ],
       how: "The controller measures the cart position, the pendulum angle and how fast each is changing, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort. Pole placement picks them from where you want the closed loop poles to sit.",
-      result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees, but the cart moved more than my simulation predicted.",
+      result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees of upright, but the cart moved more than my simulation predicted.",
     },
     figures: [
       { src: "images/pend-lqr.png", caption: "Top: cart position after a step input. Bottom: pendulum angle. Blue is my simulation, red and orange are the real rig. The real cart overshoots more than the model." },
@@ -220,7 +220,7 @@ export const projects: Project[] = [
         "Modelled the cost of the robot against a human operator.",
       ],
       how: "Each machine has a frame found from measured points. Tasks are written relative to those frames in Python, checked in RoboDK, then sent to the arm.",
-      result: "Every move was checked in RoboDK first. About 70% of the 22 tasks then ran on the real UR5.",
+      result: "Each of the 22 tasks was checked in RoboDK before it went to the real UR5.",
     },
     flow: ["Measured points", "Machine frames", "Python tasks", "RoboDK check", "UR5 arm"],
     figures: [
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     award: "93.8% live accuracy",
     demo: "hand",
     study: {
-      problem: "Recognise hand gestures from a normal webcam, quickly enough to control a computer live.",
+      problem: "Tell six hand gestures apart from a normal webcam, quickly enough to control a computer live.",
       did: [
         "Recorded webcam clips of each gesture.",
         "Turned MediaPipe's 21 hand landmarks into feature vectors.",
@@ -290,7 +290,7 @@ export type More = { area: Area; title: string; tag: string; text: string; stack
 export const more: More[] = [
   { area: "ai", title: "Openfield farm monitoring", tag: "In development", text: "Farm sensors on one dashboard. I work on the ESP32 gateway firmware and the FastAPI backend, with two others.", stack: "ESP-IDF, C, FastAPI, Next.js, Supabase", link: "https://www.useopenfield.com" },
   { area: "ai", title: "Hackathon LLM extension", tag: "4th of 18", text: "A Chrome extension that sends tab and microphone audio to an LLM. Built in a weekend with a teammate.", stack: "JavaScript, Python, LLM API" },
-  { area: "embedded", title: "Line following robot sensor board", tag: "PCB design", text: "Sensor PCB for a line following robot, designed in KiCad. I designed the wheel and mounts in SolidWorks.", stack: "KiCad, SolidWorks" },
+  { area: "embedded", title: "Line following robot sensor board", tag: "PCB design", text: "I designed the sensor PCB for a line following robot in KiCad, and its wheel and mounts in SolidWorks.", stack: "KiCad, SolidWorks" },
   { area: "embedded", title: "Lift controller", tag: "PLC", text: "Omron PLC program for a lift, with a scheduler that picks people up along the way.", stack: "Omron CX Programmer" },
   { area: "embedded", title: "Go kart current mode controller", tag: "Power electronics", text: "A UC3843 current mode control board that lets the pedal set the motor current. The PWM ran at 2.4 kHz against a 2.5 kHz target. We retuned the PI loop after it overshot.", stack: "UC3843, op amps, PI control, PCB design", images: ["images/gokart-pcb.jpg", "images/gokart-isense.jpg", "images/gokart-pwm.jpg"], imagesLabel: "Layout and scope captures" },
   { area: "embedded", title: "Wacky Racers: a head steered RC car", tag: "PCB and firmware", text: "A hat that steers an RC car when you tilt your head. I did most of the hat's PCB and firmware: accelerometer, radio link, low power mode.", stack: "SAM4S, C, ADXL345, nRF24L01, PCB design" },
