@@ -1,3 +1,4 @@
+import HeatCube from "./HeatCube";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { areas, more, profile, projects, skills, type Area, type Project } from "./content";
 import { useInView } from "./hooks";
@@ -124,7 +125,7 @@ function Hero({ ready }: { ready: boolean }) {
       </div>
       <div className="hero-top">
         <span>Mechatronics engineer</span>
-        <span>Open to graduate AI roles</span>
+        <span>BE (Hons) 2026</span>
       </div>
       <h1 aria-label="Tony Tu">
         <span className="line"><i>{"TONY".split("").map((ch, n) => <b key={n} className="ltr">{ch}</b>)}</i></span>
@@ -187,7 +188,7 @@ function ProjectView({ p, locked, onClose, onGo, onZoom }: { p: Project; locked:
           const hasPhoto = p.figures?.some((f) => f.src.endsWith(".jpg"));
           const illo = !hasPhoto && projArt[p.id] && p.id !== "assistant" ? [{ src: projArt[p.id], caption: p.area === "ai" ? "Illustration: AI generated pixel art, not a picture of the real system." : "Illustration: AI generated pixel art, not a photo of the build." }] : [];
           const figs = [...(p.figures ?? []), ...illo];
-          return <>{(p.flow || !p.figures?.length) && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatMock />}</>;
+          return <>{(p.flow || !p.figures?.length) && <Sheet p={p} />}{figs.length > 0 && <div className={illo.length && !p.figures?.length ? "illo-only" : ""}><Media figures={figs} onZoom={onZoom} /></div>}{p.id === "heat" && <HeatCube />}</>;
         })()}
       </div>
       <div className="pv-text">
@@ -212,7 +213,7 @@ function Media({ figures, onZoom }: { figures: Fig[]; onZoom: (s: string, alt?: 
   const f = figures[i];
   const plot = f.src.endsWith(".png") && !f.src.includes("drum");
   const contain = f.src.includes("drum") || f.src.includes("flowchart");
-  const native = /qtech-bench|gesture-live/.test(f.src);
+  const native = /qtech-|heat-view|gesture-live/.test(f.src);
   return (
     <div className={`media ${on ? "on" : ""}`} ref={ref}>
       <button className={`frame ${plot ? "plot" : ""} ${contain ? "contain" : ""} ${native ? "native" : ""}`} onClick={() => onZoom(f.src, f.caption)} aria-label={`Enlarge picture: ${f.caption}`}>
@@ -265,23 +266,10 @@ function Sheet({ p }: { p: Project }) {
 }
 
 const hasPhotos = (p: Project) => !!p.figures?.some((f) => f.src.endsWith(".jpg"));
-const inside = (p: Project) => (p.id === "hand" ? "Screenshot and plot inside" : hasPhotos(p) ? "Photos inside" : p.figures?.length ? "Plots inside" : "");
+const inside = (p: Project) => (p.id === "hand" ? "Screenshot and plot inside" : p.id === "qtech" ? "Screenshots inside" : hasPhotos(p) ? "Photos inside" : p.figures?.length ? "Plots inside" : "");
 // Keeps the arrow on the same line as the last word of a title (joined with a non-breaking space).
 function WithArrow({ text }: { text: string }) {
   return <>{text}{"\u00a0"}→</>;
-}
-
-// A sketch of the browser view for the thermocouple array, with made-up temperatures.
-function HeatMock() {
-  const t = [22, 24, 27, 31, 25, 30, 38, 46, 29, 41, 58, 71, 33, 52, 76, 94];
-  return (
-    <Reveal className="sheet heatmock">
-      <div className="sheet-head"><span>Illustration with made-up data</span><span>One square per sensor here. The real app draws 3D cubes.</span></div>
-      <div className="heatgrid" role="img" aria-label="Sixteen squares in a four by four grid, shaded from deep red for cold to yellow for hot">
-        {t.map((v, k) => <i key={k} style={{ background: `hsl(${Math.round(((v - 22) / 72) * 52)} 85% ${Math.round(24 + ((v - 22) / 72) * 34)}%)` }}><b>{v}°</b></i>)}
-      </div>
-    </Reveal>
-  );
 }
 
 const stat: Record<string, string> = {
@@ -367,6 +355,32 @@ function Timeline() {
   );
 }
 
+// Wide pixel art scenes, each redrawn from one of my own photos. One sits behind each area title.
+const scene: Record<Area, string> = { ai: "images/k-bay.jpg", embedded: "images/k-hills.jpg", robotics: "images/k-sunset.jpg", mechanical: "images/k-field.jpg" };
+const footScene: Record<Area, string> = { ai: "images/k-field.jpg", embedded: "images/k-sunset.jpg", robotics: "images/k-bay.jpg", mechanical: "images/k-hills.jpg" };
+
+// Some scenes also have a short silent loop. It plays only while it is on screen,
+// and not at all for people who have asked their device for less motion.
+const loops: Record<string, string> = { "images/k-sunset.jpg": "images/k-sunset.mp4", "images/k-field.jpg": "images/k-field.mp4", "images/k-hills.jpg": "images/k-hills.mp4" };
+
+function Scene({ src, className }: { src: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const loop = loops[src];
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: "120px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [loop]);
+  return (
+    <div className={className} aria-hidden="true">
+      <img src={src} alt="" loading="lazy" />
+      {loop && <video ref={ref} key={loop} src={loop} poster={src} muted loop playsInline preload="none" />}
+    </div>
+  );
+}
+
 function AreaPage({ id, hidden, onZoom }: { id: Area; hidden: boolean; onZoom: (s: string, alt?: string) => void }) {
   const k = areas.findIndex((x) => x.id === id), ar = areas[k];
   const list = projects.filter((p) => p.area === id), small = more.filter((m) => m.area === id);
@@ -375,6 +389,7 @@ function AreaPage({ id, hidden, onZoom }: { id: Area; hidden: boolean; onZoom: (
   return (
     <main className="apage" key={id} id="work" inert={hidden ? true : undefined}>
       <header className="apage-head">
+        <Scene src={scene[id]} className="apage-scene" />
         <a className="btn" href="#/">← Home</a>
         <div className="apage-title">
           <span>0{k + 1} / 04</span>
@@ -484,13 +499,13 @@ export default function App() {
           ))}
         </section>
 
+        <Scene src="images/k-sunset.jpg" className="scene-band" />
         <section className={`about ${portrait ? "has-me" : ""}`} id="about">
           <div className="about-k">About</div>
           <h2 className="about-h"><Words text="I'm Tony, a Mechatronics Engineer." /></h2>
           <div className="about-t">
             <Reveal><p>I finished my BE (Hons) at the University of Canterbury in 2026. I like working where software meets hardware. One month I am working on a circuit board and its firmware, and the next on an AI tool or a robot.</p></Reveal>
             <Reveal><p>I learn fastest by building the whole thing and testing it on something real.</p></Reveal>
-            <Reveal><p>I am looking for a graduate or junior AI engineering role in New Zealand or Australia.</p></Reveal>
           </div>
           {portrait && <figure className="about-me"><img src={portrait} alt="Pixel art portrait of Tony Tu" loading="lazy" /><i className="illo">Illustration</i></figure>}
           <dl className="about-f">
@@ -508,13 +523,13 @@ export default function App() {
       )}
 
       <footer className="footer bay" inert={open ? true : undefined}>
-        <img className="bay-img" src={route.area ? "images/k-hills.jpg" : "images/k-bay.jpg"} alt="" loading="lazy" />
+        <img className="bay-img" src={route.area ? footScene[route.area] : "images/k-bay.jpg"} alt="" loading="lazy" />
         <div className="eyebrow">Contact</div>
         <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         <a className="gh" href={profile.github} target="_blank" rel="noreferrer">GitHub: UTYNOT ↗</a>
         <nav className="foot-nav" aria-label="Footer">{areas.map((x) => <a key={x.id} href={`#/area/${x.id}`}>{x.title}</a>)}<a href="#/">Home</a></nav>
         <div className="foot-row">
-          <span>Illustrations are AI generated pixel art, made with Kling. Real photos and plots are inside the projects that have them.</span>
+          <span>Illustrations are AI generated pixel art, made with Kling. The sky and landscape scenes are redrawn from my own photos. Real photos and plots are inside the projects that have them.</span>
         </div>
       </footer>
 

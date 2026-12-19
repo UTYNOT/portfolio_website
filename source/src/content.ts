@@ -79,20 +79,21 @@ export const projects: Project[] = [
     demo: "heat",
     study: {
       problem:
-        "A base heater warms a container of viscous product from underneath. One probe cannot show where the heat goes, so it is hard to design a heater that heats evenly.",
+        "A base heater warms a container of viscous product from underneath. One probe cannot show where the heat goes, so it is hard to design a heater that warms it evenly.",
       did: [
         "Designed a low cost thermocouple array that scales to 256 channels.",
         "Designed the sensor PCB in KiCad and populated it. The board carries MAX31855 thermocouple chips, shift registers, regulators and IO expanders. An STM32F413 reads the chips over SPI.",
         "Wrote the MicroPython firmware that streams readings over UART.",
         "Wrote a browser app in JavaScript and Three.js that shows each thermocouple as a live, colour coded 3D cube, with calibration and replay.",
-        "Built the 16 sensor version and tested it in a tank.",
+        "Built the 16 sensor version and tested it in a tank of water.",
       ],
-      how: "The MCU reads each thermocouple chip in turn and sends a line of temperatures over serial. The browser reads it through the Web Serial API and colours each cube from deep red when cold to yellow when hot.",
+      how: "The MCU reads each thermocouple chip in turn and sends a line of temperatures over serial. The browser reads it through the Web Serial API and colours each cube from blue when cold, through green, to red when hot.",
       result:
         "The 16 sensor version worked in a tank test with boiling water and dye.",
     },
     figures: [
       { src: "images/heat-box.jpg", caption: "The finished enclosure." },
+      { src: "images/heat-view.jpg", caption: "The browser app with a recorded file loaded. Each cube is one thermocouple at its set position, and its colour follows the temperature." },
       { src: "images/heat-pcb.jpg", caption: "The sensor PCB on the bench." },
       { src: "images/heat-inside.jpg", caption: "Inside the enclosure: the STM32F413 Nucleo board that reads the sensor PCB." },
     ],
@@ -151,6 +152,10 @@ export const projects: Project[] = [
       result:
         "Real hardware sent data through the cellular network to the backend, and the dashboard showed it. We wrote a setup guide so another engineer can rebuild it.",
     },
+    figures: [
+      { src: "images/qtech-dashboard.jpg", caption: "The project dashboard showing one sensor. The readings in this screenshot are made-up test data." },
+      { src: "images/qtech-overview.jpg", caption: "The sensor overview, also with made-up test data." },
+    ],
     flow: ["Telemetry unit", "Cellular or satellite", "CoAP with CBOR", "FastAPI backend", "PostgreSQL", "Dashboard over HTTPS"],
   },
   {
@@ -172,7 +177,7 @@ export const projects: Project[] = [
         "Set task priorities, wrote the decision record for them, and fixed the CI pipeline.",
       ],
       how: "Accelerometer readings are smoothed with a moving average, then the size of the acceleration is compared with two thresholds. Crossing the upper one counts a step. The reading has to drop below the lower one before the next step can count, so one bounce is never counted twice.",
-      result: "It counts a step each time the smoothed acceleration crosses the upper threshold. The automated tests run in CI.",
+      result: "A working step counter built to the course spec, with its automated tests running in CI.",
     },
     flow: ["Accelerometer", "Moving average", "Two thresholds", "Step count"],
   },
@@ -265,7 +270,7 @@ export const projects: Project[] = [
     stack: ["Python", "finite differences", "COMSOL", "optimisation"],
     demo: "snow",
     study: {
-      problem: "Work out how warm a block of snow gets through a day of sun, and trust the answer.",
+      problem: "Work out how warm a block of snow gets through a day of sun, and show the answer can be trusted.",
       did: [
         "Wrote a finite difference (FTCS) solver for the 2D heat equation in Python.",
         "Verified it with manufactured solutions: the error fell at the expected rate in space and in time.",
