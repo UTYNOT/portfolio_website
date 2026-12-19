@@ -841,3 +841,29 @@ button.acard-pic { padding: 0; width: 100%; display: block; cursor: zoom-in; col
   .top { min-height: 56px; }
   .doors { grid-template-columns: 1fr 1fr; }
 }
+
+/* --- round 28 --- */
+.tl { height: var(--tlh); }
+.pv-stat { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -.02em; color: #fff !important; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; background: #2563eb; color: #fff; text-decoration: none; font-size: 14px; transition: top .15s; }
+.skip:focus { top: 12px; }
+.about { grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); }
+.about-h { grid-column: 1; border-top: none; padding-top: 0; margin-bottom: 26px; }
+.about-k { border-bottom: 1px solid var(--line-2); margin-bottom: 26px; }
+.about-f { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; align-self: start; }
+.about-t { grid-column: 1; }
+.about.has-me .about-me { grid-column: 2; grid-row: 2; } .about.has-me .about-f { grid-row: 3; }
+.door { align-items: stretch; } .door span { line-height: 1; }
+@media (max-width: 900px) {
+  .tl { height: auto; margin-bottom: 0; }
+  .tl-pin { position: static; height: auto; padding: 20px 0 10px; overflow: visible; }
+  .tl-track { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 14px; scrollbar-width: none; }
+  .tl-track::-webkit-scrollbar { display: none; }
+  .tl-card { scroll-snap-align: start; scroll-margin-left: var(--pad); }
+  .tl-rail, .tl-skip { display: none; }
+  .tl-head p::after { content: " · swipe →"; color: var(--blue-2); }
+  .about { grid-template-columns: 1fr; } .about-f, .about-h, .about-t { grid-column: 1; grid-row: auto; } .about-f { margin-top: 18px; }
+  .pv .work-body, .pv-headgrid { display: flex; flex-direction: column; }
+}
+@media (min-width: 600px) and (max-width: 900px) { .about { grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr); } .about-f { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; } }
+@media (max-width: 900px) { .tl-hint { display: none; } }

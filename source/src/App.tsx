@@ -172,6 +172,7 @@ function ProjectView({ p, onClose, onGo, onZoom }: { p: Project; onClose: () => 
             <p className="hook">{p.hook}</p>
           </div>
           <dl className="pv-spec">
+            <dt>Headline</dt><dd className="pv-stat">{stat[p.id]}</dd>
             <dt>Result</dt><dd>{p.study.result}</dd>
             <dt>Stack</dt><dd className="mono">{p.stack.join(" · ")}</dd>
           </dl>
@@ -306,6 +307,7 @@ function Timeline({ onOpen }: { onOpen: (id: string) => void }) {
   useEffect(() => {
     const el = ref.current, tr = track.current; if (!el || !tr) return;
     const f = () => {
+      if (matchMedia("(max-width: 900px)").matches) { tr.style.transform = ""; return; }
       const r = el.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
       const max = Math.max(0, tr.scrollWidth - el.clientWidth + 80);
@@ -316,9 +318,9 @@ function Timeline({ onOpen }: { onOpen: (id: string) => void }) {
     return () => { removeEventListener("scroll", f); removeEventListener("resize", f); };
   }, []);
   return (
-    <section className="tl" id="timeline" ref={ref} style={{ height: `${timeline.length * 22 + 100}vh` }}>
+    <section className="tl" id="timeline" ref={ref} style={{ ["--tlh" as string]: `${timeline.length * 22 + 100}vh` }}>
       <div className="tl-pin">
-        <div className="tl-head"><h2>So far</h2><p>2022 to now · {timeline.length} entries · keep scrolling <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
+        <div className="tl-head"><h2>So far</h2><p>2022 to now · {timeline.length} entries · <span className="tl-hint">keep scrolling</span> <button className="tl-skip" onClick={() => { const el = ref.current; if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight - 60, behavior: "smooth" }); }}>Skip the timeline ↓</button></p></div>
         <div className="tl-rail"><i /></div>
         <div className="tl-track" ref={track}>
           {timeline.map((t, n) => (
@@ -330,7 +332,7 @@ function Timeline({ onOpen }: { onOpen: (id: string) => void }) {
               </div>
               <h3>{t.what}</h3>
               <p>{t.note}</p>
-              {t.open ? <em>Open the project →</em> : t.to ? <em>Open its area →</em> : null}
+              {t.open || t.to ? <em>Open →</em> : null}
             </article>
           ))}
         </div>
@@ -412,6 +414,7 @@ export default function App() {
   const step = (d: number) => { if (!open) return; const k = (projects.indexOf(open) + d + projects.length) % projects.length; go(projects[k].id); };
   return (
     <>
+      <a className="skip" href="#work" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView(); }}>Skip to the work</a>
       <Loader onDone={() => setReady(true)} />
       <Top />
       {route.area ? <AreaPage id={route.area} onOpen={go} onZoom={setZoom} /> : (
