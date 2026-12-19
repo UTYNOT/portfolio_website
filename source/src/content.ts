@@ -1,4 +1,5 @@
 // Every project and its text lives here, so wording is changed in one place.
+// Pushing a change to this file rebuilds the live site on GitHub.
 
 export const profile = {
   name: "Tony Tu",
