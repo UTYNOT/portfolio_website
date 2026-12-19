@@ -94,7 +94,7 @@ export const projects: Project[] = [
     },
     figures: [
       { src: "images/heat-box.jpg", caption: "The finished enclosure." },
-      { src: "images/heat-view.jpg", caption: "The browser app with a recorded file loaded. Each cube is one thermocouple at its set position, and its colour follows the temperature." },
+      { src: "images/heat-view.jpg", caption: "The browser app with a recorded file loaded. Each cube is one thermocouple at its set position, coloured by its temperature." },
       { src: "images/heat-pcb.jpg", caption: "The sensor PCB on the bench." },
       { src: "images/heat-inside.jpg", caption: "Inside the enclosure: the STM32F413 Nucleo board that reads the sensor PCB." },
     ],
