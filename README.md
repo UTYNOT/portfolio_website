@@ -15,4 +15,4 @@ npm run check      # checks wording rules and that every picture exists
 
 To publish a change, build, then copy the contents of `source/dist` over the root of the repository and push.
 
-All the words on the site live in `source/src/content.ts`. Illustrations are AI-generated pixel art; real photos and plots are inside each project page.
+All the words on the site live in `source/src/content.ts`. Illustrations are AI generated pixel art; real photos and plots are inside the project pages that have them.

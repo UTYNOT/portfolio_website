@@ -1,5 +1,4 @@
-// Every piece of text on the site lives here, so wording is changed in one place
-// and the "Ask about Tony" search reads the same words the page shows.
+// Every project and its text lives here, so wording is changed in one place.
 
 export const profile = {
   name: "Tony Tu",
@@ -37,6 +36,8 @@ export type Project = {
   demo: string;
   study: CaseStudy;
   figures?: { src: string; caption: string }[];
+  // Steps the data passes through, drawn as a row of boxes on projects with no photos.
+  flow?: string[];
 };
 
 export const projects: Project[] = [
@@ -52,17 +53,18 @@ export const projects: Project[] = [
     demo: "assistant",
     study: {
       problem:
-        "Engineers work across many documents for each job, and customer data cannot go to a cloud AI. Before writing any code I talked with operators and engineers about what was missing from their work instructions and what slowed them down.",
+        "Engineers work across many documents for each job, and customer data cannot go to a cloud AI.",
       did: [
+        "Talked with operators and engineers first, to find what was missing from their work instructions and what slowed them down.",
         "Built the assistant in Python on local models through Ollama, with retrieval augmented generation over a SQLite vector index.",
         "Wrote the tools it calls to look things up, compare documents, check a document against its drawing and fill in tables.",
         "Made every answer show the file and page it came from, so engineers can check it.",
-        "Made Word changes wait on a card until an engineer approves them.",
-        "Set up tests on mock projects, with one project kept apart only for scoring.",
+        "Made every proposed Word edit wait on an approval card until an engineer accepts it.",
+        "Set up tests on mock projects and kept one project aside, used only for scoring.",
       ],
       how: "Each job is a folder of documents the assistant indexes. A question is matched against the index, the model calls tools to read the right parts, and the answer comes back with its sources. Any change to a document is proposed, never written straight away.",
       result:
-        "Today it answers questions across a job's documents with the source of each fact, and proposes Word edits for an engineer to approve. Engineers will use it to make the same change in many places at once.",
+        "Today it answers questions across a job's documents with the source of each fact, and proposes Word edits for an engineer to approve. The next step is letting engineers make the same change in many places at once.",
     },
   },
   {
@@ -83,11 +85,11 @@ export const projects: Project[] = [
         "Designed the sensor PCB in KiCad (MAX31855 thermocouple chips, an STM32F413 over SPI, shift registers, regulators and IO expanders) and populated it.",
         "Wrote MicroPython on the MCU to stream readings over UART.",
         "Wrote a browser app in JavaScript and Three.js that shows each thermocouple as a live, colour coded 3D cube, with calibration and replay.",
-        "Built and tested a 16 sensor version with boiling water and dye in a test tank.",
+        "Built the 16 sensor version and tested it in a tank.",
       ],
       how: "The MCU reads each thermocouple chip in turn and sends a line of temperatures over serial. The browser reads it through the Web Serial API and colours each cube from deep red when cold to yellow when hot.",
       result:
-        "The 16 sensor version worked in the tank test, and the design scales to 256 channels.",
+        "The 16 sensor version worked in a tank test with boiling water and dye.",
     },
     figures: [
       { src: "images/heat-box.jpg", caption: "The finished enclosure." },
@@ -109,13 +111,13 @@ export const projects: Project[] = [
     study: {
       problem: "Build a robot that searches an arena on its own, tells weights apart from walls and obstacles, collects them and brings them back to its own base before time runs out.",
       did: [
-        "Proposed the combine harvester style collection drum in the concept design report; the robot we built collects weights with a drum of this kind.",
+        "Proposed the collection drum in my concept design report. It works like a combine harvester reel, and the robot we built uses a drum of this kind.",
         "Wrote the sensor code: time of flight distance sensors on an I2C expander, the IMU and the colour sensor.",
-        "Wrote the navigation, reversing and the home navigation that finds the base by its colour and returns to it.",
+        "Wrote the navigation code, including reversing and the return to base, which the robot finds by its colour.",
         "Worked on weight detection and the collection mechanism with the team.",
       ],
       how: "A cooperative task scheduler runs sensor reads, averaging, motor control, weight scanning, collection and return to base as separate tasks. Weights show up as a gap between the lower and upper distance sensors, since a weight is short and a wall is tall.",
-      result: "Placed 8th of 40 teams.",
+      result: "The robot searched the arena, collected weights and returned to its base on its own. We placed 8th of 40 teams.",
     },
     figures: [
       { src: "images/robocup-arena.jpg", caption: "The robot in the arena." },
@@ -138,17 +140,18 @@ export const projects: Project[] = [
     demo: "qtech",
     study: {
       problem:
-        "QTech hosted everything locally and wanted to move to the cloud. Their units sit at remote sites on cellular, with a satellite fallback, where every byte costs money.",
+        "QTech hosted everything locally and wanted to move to the cloud. Their units sit at remote sites and send data over cellular, with satellite as a fallback. Every byte costs money.",
       did: [
         "Designed the backend and deployed it as Docker containers on AWS EC2, using FastAPI and PostgreSQL.",
-        "Took small CBOR payloads over CoAP from the units, with HTTPS for the dashboard.",
+        "Built the endpoint that receives small CBOR messages from the units over CoAP, and served the dashboard over HTTPS.",
         "Worked with the team to bring up cellular communications on an existing device with modem AT commands, so we could post real test data.",
         "Added an AI assistant that can only reach data through tools scoped to the user's permissions, and can only propose a change until an authorised user confirms it.",
       ],
       how: "The unit wakes, connects over cellular (or satellite if cellular fails), sends a small CBOR message over CoAP and sleeps. The backend stores it by organisation and device, and the dashboard reads it over HTTPS.",
       result:
-        "Real hardware sent data through the cellular network to the backend, and the dashboard showed it. The setup guide lets another engineer rebuild it.",
+        "Real hardware sent data through the cellular network to the backend, and the dashboard showed it. We wrote a setup guide so another engineer can rebuild it.",
     },
+    flow: ["Telemetry unit", "Cellular or satellite", "CoAP with CBOR", "FastAPI backend", "PostgreSQL", "Dashboard over HTTPS"],
   },
   {
     id: "steps",
@@ -168,9 +171,10 @@ export const projects: Project[] = [
         "Added the temperature sensor with acceptance tests.",
         "Set task priorities, wrote the decision record for them, and fixed the CI pipeline.",
       ],
-      how: "Accelerometer readings are smoothed with a moving average, then the size of the acceleration is compared with two thresholds. Crossing the upper one counts a step; it has to drop below the lower one before the next step can count, so one bounce is never counted twice.",
-      result: "A working step counter with automated tests running in CI.",
+      how: "Accelerometer readings are smoothed with a moving average, then the size of the acceleration is compared with two thresholds. Crossing the upper one counts a step. The reading has to drop below the lower one before the next step can count, so one bounce is never counted twice.",
+      result: "A working step counter, built to the spec, with automated tests running in CI.",
     },
+    flow: ["Accelerometer", "Moving average", "Two thresholds", "Step count"],
   },
   {
     id: "pendulum",
@@ -183,13 +187,13 @@ export const projects: Project[] = [
     stack: ["Python", "SciPy", "state space", "LQR", "pole placement"],
     demo: "pendulum",
     study: {
-      problem: "Keep a pendulum upright on a motor driven cart and move the cart to a new position without dropping it.",
+      problem: "Keep a pendulum upright on a motor driven cart and move the cart to a new position without the pendulum falling.",
       did: [
         "Built the state space model of the cart, pendulum and motor.",
         "Designed an LQR controller and a pole placement controller and compared them in simulation and against lab data.",
         "Extended the work to a three cart system.",
       ],
-      how: "The controller measures cart position, angle and both speeds, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort; pole placement picks them from where you want the closed loop poles.",
+      how: "The controller measures cart position, angle and both speeds, and sets the motor voltage from a weighted sum of all four. LQR picks the weights by trading off error against effort; pole placement picks them from where you want the closed loop poles to sit.",
       result: "My three cart model matched the real carts closely. On the single pendulum rig, LQR kept the pendulum within a few degrees, but the cart moved more than my simulation predicted.",
     },
     figures: [
@@ -216,7 +220,7 @@ export const projects: Project[] = [
         "Modelled the cost of the robot against a human operator.",
       ],
       how: "Each machine has a frame found from measured points. Tasks are written relative to those frames in Python, checked in RoboDK, then sent to the arm.",
-      result: "On the real UR5 we got about 70% of the sequence working.",
+      result: "About 70% of the 22 task sequence worked on the real UR5.",
     },
     figures: [
       { src: "images/ur5-cost.png", caption: "Left: total cost over five years for a human operator and the UR5. The lines cross at about 0.6 years. Right: cost per cup falling as the robot runs longer." },
@@ -229,7 +233,7 @@ export const projects: Project[] = [
     title: "Hand gesture control",
     tag: "Computer vision",
     when: "Computer vision course, 2026",
-    hook: "Webcam gesture recognition from hand landmarks, 93.8% accurate over 35 live tests per gesture.",
+    hook: "Webcam gesture recognition from hand landmarks, fast enough to control a computer live.",
     stack: ["Python", "OpenCV", "MediaPipe", "Random Forest"],
     award: "93.8% live accuracy",
     demo: "hand",
@@ -241,11 +245,11 @@ export const projects: Project[] = [
         "Trained and evaluated a Random Forest, then ran it live.",
       ],
       how: "MediaPipe finds the 21 landmarks on the hand in each frame. Distances and angles between them become features, and the Random Forest picks the gesture.",
-      result: "Runs live on a webcam and recognises six gestures.",
+      result: "Recognises six gestures live on a webcam, at 93.8% accuracy over 35 live tests per gesture.",
     },
     figures: [
       { src: "images/gesture-live.jpg", caption: "Live detection: the 21 hand landmarks, the gesture it read and its confidence." },
-      { src: "images/gesture-confusion.png", caption: "Each row is the true gesture and each column the prediction. Nearly everything sits on the diagonal. The main mix up is 20 frames of pointer right read as crossed." },
+      { src: "images/gesture-confusion.png", caption: "Results on the recorded test frames. Each row is the true gesture and each column the prediction. Nearly everything sits on the diagonal. The main mix up is 20 frames of pointer right read as crossed." },
     ],
   },
   {
@@ -278,17 +282,18 @@ export const projects: Project[] = [
 
 projects.sort((a, b) => a.number.localeCompare(b.number));
 
-export type More = { area: Area; title: string; tag: string; text: string; stack: string; link?: string; images?: string[] };
+// imagesLabel says what the real pictures are, since some are CAD or scope captures and not photos.
+export type More = { area: Area; title: string; tag: string; text: string; stack: string; link?: string; images?: string[]; imagesLabel?: string };
 
 export const more: More[] = [
   { area: "ai", title: "Openfield farm monitoring", tag: "In development", text: "Farm sensors on one dashboard. I work on the ESP32 gateway firmware and the FastAPI backend, with two others.", stack: "ESP-IDF, C, FastAPI, Next.js, Supabase", link: "https://www.useopenfield.com" },
   { area: "ai", title: "Hackathon LLM extension", tag: "4th of 18", text: "A Chrome extension that sends tab and microphone audio to an LLM. Built in a weekend with a teammate.", stack: "JavaScript, Python, LLM API" },
   { area: "embedded", title: "Line following robot sensor board", tag: "PCB design", text: "Sensor PCB for a line following robot, designed in KiCad. Wheel and mounts in SolidWorks.", stack: "KiCad, SolidWorks" },
-  { area: "embedded", title: "Elevator controller", tag: "PLC", text: "Omron PLC program for a lift, with a scheduler that picks people up along the way.", stack: "Omron CX Programmer" },
-  { area: "embedded", title: "Go kart current mode controller", tag: "Power electronics", text: "A UC3843 current mode board so the pedal sets motor current. PWM ran at 2.4 kHz against a 2.5 kHz target; we retuned the PI loop after overshoot.", stack: "UC3843, op amps, PI control, PCB design", images: ["images/gokart-pcb.jpg", "images/gokart-isense.jpg", "images/gokart-pwm.jpg"] },
+  { area: "embedded", title: "Lift controller", tag: "PLC", text: "Omron PLC program for a lift, with a scheduler that picks people up along the way.", stack: "Omron CX Programmer" },
+  { area: "embedded", title: "Go kart current mode controller", tag: "Power electronics", text: "A UC3843 current mode board so the pedal sets motor current. PWM ran at 2.4 kHz against a 2.5 kHz target; we retuned the PI loop after overshoot.", stack: "UC3843, op amps, PI control, PCB design", images: ["images/gokart-pcb.jpg", "images/gokart-isense.jpg", "images/gokart-pwm.jpg"], imagesLabel: "Layout and scope captures" },
   { area: "embedded", title: "Wacky Racers: a head steered RC car", tag: "PCB and firmware", text: "A hat that steers an RC car when you tilt your head. I did most of the hat's PCB and firmware: accelerometer, radio link, low power mode.", stack: "SAM4S, C, ADXL345, nRF24L01, PCB design" },
-  { area: "mechanical", title: "Bearing housing and shaft design", tag: "Machine design", text: "Shaft, bearing and housing for a chain driven rotating cage, drawn up in SolidWorks.", stack: "SolidWorks, machine elements", images: ["images/bearing-cad.jpg"] },
-  { area: "mechanical", title: "Aluminium structure built to fail on cue", tag: "Design and test", text: "We predicted the load an aluminium structure would fail at. It failed within 25% of that, which was the target.", stack: "SolidWorks, materials testing", images: ["images/alu-cad.jpg", "images/alu-dogbone.jpg"] },
+  { area: "mechanical", title: "Bearing housing and shaft design", tag: "Machine design", text: "Shaft, bearing and housing for a chain driven rotating cage, drawn up in SolidWorks.", stack: "SolidWorks, machine elements", images: ["images/bearing-cad.jpg"], imagesLabel: "CAD" },
+  { area: "mechanical", title: "Aluminium structure designed to fail at a predicted load", tag: "Design and test", text: "We predicted the load an aluminium structure would fail at. It failed within 25% of our prediction, which was the target.", stack: "SolidWorks, materials testing", images: ["images/alu-cad.jpg", "images/alu-dogbone.jpg"], imagesLabel: "CAD and test piece" },
 ];
 
 export const skills = [
